@@ -67,6 +67,23 @@
   .statBarBg{flex:1; height:6px; background:#0F0D14; border-radius:4px; overflow:hidden; margin:0 8px}
   .statBarFill{height:100%; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
   .statCount{font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--accent2); width:36px; text-align:right; flex-shrink:0}
+  /* --- Shazam vers Deezer --- */
+  .sz textarea{width:100%; min-height:140px; background:#0F0D14; border:1px solid var(--line); color:var(--ink); border-radius:7px; padding:10px 12px; font-size:0.9rem; font-family:'Inter',sans-serif; resize:vertical}
+  .sz textarea:focus,.sz input[type=password]:focus{outline:none; border-color:var(--accent1)}
+  .sz input[type=password]{width:100%; background:#0F0D14; border:1px solid var(--line); color:var(--ink); border-radius:7px; padding:10px 12px; font-size:0.92rem}
+  .sz input[type=file]{width:100%; color:var(--ink-dim); font-size:0.85rem}
+  .sz .szrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+  .sz .szst{font-size:0.82rem; color:var(--ink-dim)}
+  .sz .hint{font-size:0.78rem; color:var(--ink-dim); margin:8px 0 0}
+  .sz .item{display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line)}
+  .sz .item:first-child{border-top:none}
+  .sz .item img{width:48px; height:48px; border-radius:6px; background:#0F0D14; flex-shrink:0}
+  .sz .item .meta{flex:1; min-width:0}
+  .sz .item .meta b{display:block; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sz .item .meta small{display:block; color:var(--ink-dim); font-size:0.76rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sz .item.miss b{color:var(--err)}
+  .sz .item a{color:var(--accent2)}
+  .sz .item audio{height:30px; max-width:110px}
 </style>
 </head>
 <body>
@@ -123,8 +140,28 @@
     </div>
     <div id="artistStats" style="margin-top:16px"></div>
   </section>
+
+  <section class="sz" id="szSection">
+    <h2>Shazam vers Deezer</h2>
+    <p class="sub" style="margin:0 0 14px">Ajoute des captures d'écran de ta bibliothèque Shazam (ou colle une liste « Artiste - Titre »). La page retrouve les titres sur Deezer. Astuce : active « Auto Shazam » dans Shazam (appui long sur le gros bouton) pour qu'il écoute en tâche de fond pendant que tu scrolles.</p>
+    <label for="szShots">Captures d'écran</label>
+    <input type="file" id="szShots" accept="image/*" multiple>
+    <div class="szrow"><button class="ghost" id="szOcr">Lire les captures</button><span class="szst" id="szOcrSt"></span></div>
+    <label for="szSrc" style="margin-top:14px">Liste des titres (une ligne par titre, vérifie et corrige avant de chercher)</label>
+    <textarea id="szSrc" placeholder="Daft Punk - Get Lucky&#10;Dua Lipa - Houdini"></textarea>
+    <div class="szrow"><button class="primary" id="szGo">Chercher sur Deezer</button><button class="ghost" id="szClr">Vider</button><span class="szst" id="szSt"></span></div>
+    <div id="szList" style="margin-top:12px"></div>
+    <div class="szrow"><button class="ghost" id="szAll">Tout cocher / décocher</button><button class="ghost" id="szCopy">Copier les liens Deezer</button></div>
+    <label for="szName" style="margin-top:18px">Créer une playlist (optionnel)</label>
+    <input type="text" id="szName" value="Découvertes Instagram">
+    <label for="szTok" style="margin-top:10px">Jeton d'accès Deezer</label>
+    <input type="password" id="szTok" autocomplete="off" placeholder="Colle ici ton access_token (facultatif)">
+    <div class="szrow"><button class="primary" id="szMk">Créer la playlist Deezer</button><span class="szst" id="szMkSt"></span></div>
+    <p class="hint">Sans jeton, utilise « Copier les liens Deezer » puis ajoute les titres à la main ou colle la liste dans Tune My Music. La lecture des captures nécessite internet au premier lancement.</p>
+  </section>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
 const API = 'https://api.deezer.com';
 const SEEN_KEY = 'radarDeezerRO_seen';
@@ -419,6 +456,125 @@ runBtn.onclick = async () => {
     runBtn.disabled = false;
   }
 };
+
+// --- Shazam vers Deezer (réutilise jsonp, sleep, API de la page) ---
+(function(){
+  const $ = id => document.getElementById(id);
+  let rows = [];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const SZ_KEY = 'szSrc';
+  const save = () => { try{ localStorage.setItem(SZ_KEY, $('szSrc').value); }catch(e){} };
+  try{ const v = localStorage.getItem(SZ_KEY); if(v) $('szSrc').value = v; }catch(e){}
+
+  function csvLine(line){
+    const o=[]; let c='', q=false;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(q){ if(ch==='"'){ if(line[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=ch; }
+      else if(ch==='"') q=true; else if(ch===','){ o.push(c); c=''; } else c+=ch;
+    }
+    o.push(c); return o;
+  }
+  function parse(txt){
+    const lines = txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    const out=[]; let ti=-1, ai=-1;
+    for(const l of lines){
+      const c = csvLine(l);
+      if(c.length>2){
+        const low = c.map(x=>x.toLowerCase().trim());
+        if(low.includes('title') && low.includes('artist')){ ti=low.indexOf('title'); ai=low.indexOf('artist'); continue; }
+        if(ti>-1 && c[ti]){ out.push({a:(c[ai]||'').trim(), t:c[ti].trim()}); continue; }
+      }
+      if(/^shazam library/i.test(l)) continue;
+      const m = l.split(/\s+[-–—]\s+/);
+      if(m.length>1) out.push({a:m[0].trim(), t:m.slice(1).join(' - ').trim()});
+      else out.push({a:'', t:l});
+    }
+    const seen={}; return out.filter(x=>{ const k=(x.a+'|'+x.t).toLowerCase(); if(seen[k]) return false; seen[k]=1; return true; });
+  }
+  async function find(x){
+    const qs=[];
+    if(x.a) qs.push(`artist:"${x.a}" track:"${x.t}"`);
+    qs.push((x.a+' '+x.t).trim());
+    for(const q of qs){
+      const d = await jsonp(`${API}/search?limit=3&q=${encodeURIComponent(q)}`);
+      if(d && d.data && d.data.length) return d.data[0];
+      await sleep(150);
+    }
+    return null;
+  }
+  function draw(){
+    $('szList').innerHTML = rows.map((r,i)=>{
+      if(!r.hit) return `<div class="item miss"><span aria-hidden="true">✗</span><div class="meta"><b>${esc(r.t)}</b><small>${esc(r.a||'Artiste inconnu')} · introuvable sur Deezer</small></div></div>`;
+      const h=r.hit;
+      return `<div class="item"><input type="checkbox" data-i="${i}" ${r.on?'checked':''} aria-label="Choisir ${esc(h.title)}">`
+        + `<img src="${esc((h.album&&h.album.cover_small)||'')}" alt="">`
+        + `<div class="meta"><b>${esc(h.title)}</b><small>${esc(h.artist.name)} · <a href="${esc(h.link)}" target="_blank" rel="noopener">Deezer</a></small></div>`
+        + (h.preview?`<audio controls preload="none" src="${esc(h.preview)}"></audio>`:'') + `</div>`;
+    }).join('');
+  }
+  $('szList').addEventListener('change', e=>{ const i=e.target.getAttribute('data-i'); if(i!==null) rows[i].on=e.target.checked; });
+  $('szSrc').addEventListener('input', save);
+  $('szClr').onclick = ()=>{ $('szSrc').value=''; rows=[]; draw(); $('szSt').textContent=''; save(); };
+
+  $('szGo').onclick = async ()=>{
+    const items = parse($('szSrc').value); save();
+    if(!items.length){ $('szSt').textContent='Rien à chercher.'; return; }
+    $('szGo').disabled=true; rows=[]; draw();
+    for(let i=0;i<items.length;i++){
+      $('szSt').textContent = `Recherche ${i+1} / ${items.length}`;
+      try{ const h = await find(items[i]); rows.push({t:items[i].t, a:items[i].a, hit:h, on:!!h}); }
+      catch(e){ rows.push({t:items[i].t, a:items[i].a, hit:null, on:false}); log(`Shazam : erreur sur "${items[i].t}" : ${e.message}`, 'error'); }
+      draw(); await sleep(150);
+    }
+    $('szSt').textContent = `${rows.filter(r=>r.hit).length} trouvés sur ${rows.length}`;
+    $('szGo').disabled=false;
+  };
+  $('szAll').onclick = ()=>{ const any=rows.some(r=>r.hit&&r.on); rows.forEach(r=>{ if(r.hit) r.on=!any; }); draw(); };
+  $('szCopy').onclick = ()=>{
+    const t = rows.filter(r=>r.hit&&r.on).map(r=>`${r.hit.artist.name} - ${r.hit.title} ${r.hit.link}`).join('\n');
+    if(!t){ $('szSt').textContent='Aucun titre coché.'; return; }
+    navigator.clipboard.writeText(t).then(()=>{ $('szSt').textContent='Liste copiée.'; }, ()=>{ $('szSt').textContent='Copie refusée.'; });
+  };
+
+  const NOISE=/^(biblioth[eè]que|ma biblioth|mes shazams?|shazam|aujourd|hier|ce mois|cette semaine|tout|titres?|d[eé]couvrir|rechercher|musique|accueil|auto shazam|\d{1,2}[:h.]\d{2}|\d+\s*(min|h|j|sem))/i;
+  const clean = l => l.replace(/[|\[\]{}_•·»«]+/g,' ').replace(/\s+/g,' ').trim();
+  $('szOcr').onclick = async ()=>{
+    const files = $('szShots').files;
+    if(!files.length){ $('szOcrSt').textContent='Choisis d\'abord des images.'; return; }
+    if(typeof Tesseract==='undefined'){ $('szOcrSt').textContent='Lecteur indisponible : vérifie ta connexion internet.'; return; }
+    $('szOcr').disabled=true; const found=[];
+    try{
+      for(let i=0;i<files.length;i++){
+        $('szOcrSt').textContent = `Capture ${i+1} / ${files.length}…`;
+        const r = await Tesseract.recognize(files[i], 'fra+eng');
+        const ls = r.data.text.split(/\r?\n/).map(clean).filter(l=>l.length>1 && !NOISE.test(l) && /[A-Za-zÀ-ÿ0-9]/.test(l));
+        for(let k=0;k+1<ls.length;k+=2) found.push(`${ls[k+1]} - ${ls[k]}`);
+      }
+      const cur = $('szSrc').value.trim();
+      $('szSrc').value = (cur?cur+'\n':'') + found.join('\n'); save();
+      $('szOcrSt').textContent = `${found.length} titres lus. Corrige la liste si besoin.`;
+    }catch(e){ $('szOcrSt').textContent='Lecture impossible : '+e.message; }
+    $('szOcr').disabled=false;
+  };
+
+  $('szMk').onclick = async ()=>{
+    const tok=$('szTok').value.trim(), ids=rows.filter(r=>r.hit&&r.on).map(r=>r.hit.id);
+    if(!tok){ $('szMkSt').textContent='Colle d\'abord ton jeton.'; return; }
+    if(!ids.length){ $('szMkSt').textContent='Aucun titre coché.'; return; }
+    $('szMk').disabled=true; $('szMkSt').textContent='Création…';
+    try{
+      const p = await jsonp(`${API}/user/me/playlists?request_method=post&title=${encodeURIComponent($('szName').value||'Playlist')}&access_token=${encodeURIComponent(tok)}`);
+      if(!p || !p.id) throw new Error('refus de Deezer');
+      for(let i=0;i<ids.length;i+=50){
+        await jsonp(`${API}/playlist/${p.id}/tracks?request_method=post&songs=${ids.slice(i,i+50).join(',')}&access_token=${encodeURIComponent(tok)}`);
+        await sleep(300);
+      }
+      $('szMkSt').innerHTML = `Playlist créée : <a href="https://www.deezer.com/playlist/${p.id}" target="_blank" rel="noopener" style="color:var(--accent2)">ouvrir</a>`;
+    }catch(e){ $('szMkSt').textContent='Échec : '+e.message; }
+    $('szMk').disabled=false;
+  };
+})();
 </script>
 </body>
 </html>
