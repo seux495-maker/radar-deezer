@@ -67,6 +67,11 @@
   .statBarBg{flex:1; height:6px; background:#0F0D14; border-radius:4px; overflow:hidden; margin:0 8px}
   .statBarFill{height:100%; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
   .statCount{font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--accent2); width:36px; text-align:right; flex-shrink:0}
+  /* --- Nouveautés vers Tune My Music --- */
+  .nv .szrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+  .nv .szst{font-size:0.82rem; color:var(--ink-dim)}
+  .nv a.tmm{display:inline-block; font-weight:600; font-size:0.9rem; border-radius:7px; padding:10px 16px; text-decoration:none; color:#fff; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
+  .card .nvChk{width:20px; height:20px; flex-shrink:0; accent-color:var(--accent1)}
   /* --- Shazam vers Deezer --- */
   .sz textarea{width:100%; min-height:140px; background:#0F0D14; border:1px solid var(--line); color:var(--ink); border-radius:7px; padding:10px 12px; font-size:0.9rem; font-family:'Inter',sans-serif; resize:vertical}
   .sz textarea:focus,.sz input[type=password]:focus{outline:none; border-color:var(--accent1)}
@@ -123,6 +128,12 @@
     <button class="filterBtn active" data-sort="rank">Trier par classement</button>
     <button class="filterBtn" data-sort="date">Trier par date</button>
   </div>
+  <section class="nv" id="nvTools" style="display:none">
+    <h2>Mettre les nouveautés dans Deezer avec Tune My Music</h2>
+    <p class="sub" style="margin:0 0 4px">Décoche les sorties que tu ne veux pas. La liste copiée contient tous les titres des sorties cochées (au format « Artiste - Titre »), selon le filtre affiché.</p>
+    <div class="szrow"><button class="primary" id="nvCopy">Copier la liste</button><button class="ghost" id="nvName">Copier le nom de la playlist</button><a class="tmm" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener">Ouvrir Tune My Music</a></div>
+    <div class="szrow"><span class="szst" id="nvSt"></span></div>
+  </section>
   <div id="results"></div>
 
   <section>
@@ -255,6 +266,7 @@ function renderResults(results){
     const cover = rel.cover_medium || rel.cover || '';
     const spotifyQuery = encodeURIComponent(`${r.artist.name} ${rel.title}`);
     card.innerHTML = `
+      <input type="checkbox" class="nvChk" data-id="${rel.id}" ${unchecked.has(String(rel.id))?'':'checked'} aria-label="Choisir ${rel.title}">
       ${cover ? `<img src="${cover}" alt="">` : '<div style="width:56px;height:56px;border-radius:6px;background:#0F0D14;flex-shrink:0"></div>'}
       <div class="meta">
         <div class="artist">${r.artist.name}<span class="badge">${rel.record_type || 'sortie'}</span></div>
@@ -407,6 +419,65 @@ document.getElementById('statsBtn').onclick = async () => {
   }
 };
 
+// --- Nouveautés vers Tune My Music ---
+const unchecked = new Set();
+const trackCache = new Map();
+document.getElementById('results').addEventListener('change', e=>{
+  const t = e.target;
+  if(!t.classList || !t.classList.contains('nvChk')) return;
+  const id = t.getAttribute('data-id');
+  if(t.checked) unchecked.delete(id); else unchecked.add(id);
+});
+async function releaseTracks(r){
+  const id = r.release.id;
+  if(trackCache.has(id)) return trackCache.get(id);
+  let out = [];
+  let url = `${API}/album/${id}/tracks?limit=100`;
+  while(url){
+    const d = await jsonp(url);
+    if(d.data) out = out.concat(d.data);
+    url = d.next || null;
+    await sleep(80);
+  }
+  trackCache.set(id, out);
+  return out;
+}
+let nvBusy = false;
+async function nvCopy(auto){
+  const st = document.getElementById('nvSt');
+  if(nvBusy) return;
+  const filtered = currentFilter === 'all' ? lastResults : lastResults.filter(r => (r.release.record_type||'').toLowerCase() === currentFilter);
+  const chosen = sortResults(filtered).filter(r => !unchecked.has(String(r.release.id)));
+  if(!chosen.length){ st.textContent = 'Aucune sortie cochée.'; return; }
+  nvBusy = true;
+  const lines = []; const seen = new Set();
+  try{
+    for(let i=0;i<chosen.length;i++){
+      st.textContent = `Lecture des titres ${i+1} / ${chosen.length}…`;
+      let tr = [];
+      try{ tr = await releaseTracks(chosen[i]); }
+      catch(e){ log(`Erreur titres de "${chosen[i].release.title}" : ${e.message}`, 'error'); }
+      for(const t of tr){
+        const line = `${(t.artist && t.artist.name) || chosen[i].artist.name} - ${t.title}`;
+        const k = line.toLowerCase();
+        if(!seen.has(k)){ seen.add(k); lines.push(line); }
+      }
+    }
+  } finally { nvBusy = false; }
+  if(!lines.length){ st.textContent = 'Aucun titre trouvé.'; return; }
+  const n = lines.length;
+  const fail = () => { st.textContent = auto ? `${n} titre(s) prêts. Touche « Copier la liste » pour les copier.` : 'Copie refusée.'; };
+  try{
+    await navigator.clipboard.writeText(lines.join('\n')).then(() => { st.textContent = `${n} titre(s) copiés : colle-les dans Tune My Music.`; }, fail);
+  }catch(e){ fail(); }
+}
+document.getElementById('nvCopy').onclick = () => nvCopy(false);
+document.getElementById('nvName').onclick = () => {
+  navigator.clipboard.writeText('Nouveautés Deezer').then(
+    () => { document.getElementById('nvSt').textContent = 'Nom copié.'; },
+    () => { document.getElementById('nvSt').textContent = 'Copie refusée.'; });
+};
+
 const runBtn = document.getElementById('runBtn');
 log('Page chargée — version JSONP v2.');
 runBtn.onclick = async () => {
@@ -448,6 +519,8 @@ runBtn.onclick = async () => {
     document.getElementById('sortRow').style.display = 'flex';
     renderResults(results);
     log(`Terminé. ${results.length} nouveauté(s) trouvée(s) sur les ${windowDays} derniers jours.`);
+    document.getElementById('nvTools').style.display = 'block';
+    if(results.length) nvCopy(true);
   }catch(e){
     log('Erreur générale : ' + e.message, 'error');
   }finally{
