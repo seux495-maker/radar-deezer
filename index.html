@@ -67,6 +67,9 @@
   .statBarBg{flex:1; height:6px; background:#0F0D14; border-radius:4px; overflow:hidden; margin:0 8px}
   .statBarFill{height:100%; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
   .statCount{font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--accent2); width:36px; text-align:right; flex-shrink:0}
+  /* --- Une page à la fois (swipe) --- */
+  .page{display:none}
+  .page.on{display:block}
   /* --- Textes d'aide : cachés, affichés par appui long sur le titre --- */
   .tip{display:none}
   .tip.show{display:block}
@@ -98,6 +101,7 @@
 </head>
 <body>
 <div id="app">
+<div class="page on" id="pg1">
   <h1>Radar Nouveautés</h1>
   <p class="sub tip">Lit ton profil Deezer public et liste les dernières sorties (titres/albums) de tes artistes suivis. Aucune connexion requise, aucune donnée envoyée nulle part.</p>
 
@@ -114,7 +118,6 @@
     </div>
     <div style="margin-top:18px">
       <button class="primary" id="runBtn">Vérifier les nouveautés</button>
-      <button class="ghost" id="copyLinks">Copier tous les liens Deezer</button>
     </div>
     <div id="progressWrap" class="hidden" style="display:none">
       <div id="progressBar"><div id="progressFill"></div></div>
@@ -135,11 +138,28 @@
   <section class="nv" id="nvTools" style="display:none">
     <h2>Mettre les nouveautés dans Deezer avec Tune My Music</h2>
     <p class="sub tip" style="margin:0 0 4px">Décoche les sorties que tu ne veux pas. La liste copiée contient tous les titres des sorties cochées (au format « Artiste - Titre »), selon le filtre affiché.</p>
-    <div class="szrow"><button class="primary" id="nvCopy">Copier la liste</button><button class="ghost" id="nvName">Copier le nom de la playlist</button><a class="tmm" id="nvOpen" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener">Ouvrir Tune My Music</a></div>
+    <div class="szrow"><button class="primary" id="nvCopy">Copier la liste</button><a class="tmm" id="nvOpen" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener">Ouvrir Tune My Music</a></div>
     <div class="szrow"><span class="szst" id="nvSt"></span></div>
   </section>
   <div id="results"></div>
-
+</div>
+<div class="page" id="pg2">
+  <section class="sz" id="szSection">
+    <h2>Shazam vers Deezer</h2>
+    <p class="sub tip" style="margin:0 0 14px">Ajoute des captures d'écran de ta bibliothèque Shazam (ou colle une liste « Artiste - Titre »). La page retrouve les titres sur Deezer. Astuce : active « Auto Shazam » dans Shazam (appui long sur le gros bouton) pour qu'il écoute en tâche de fond pendant que tu scrolles.</p>
+    <label for="szShots">Captures d'écran</label>
+    <input type="file" id="szShots" accept="image/*" multiple>
+    <div class="szrow"><span class="szst" id="szOcrSt"></span></div>
+    <label for="szSrc" style="margin-top:14px">Liste des titres (une ligne par titre, vérifie et corrige avant de chercher)</label>
+    <textarea id="szSrc" placeholder="Daft Punk - Get Lucky&#10;Dua Lipa - Houdini"></textarea>
+    <div class="szrow"><span class="szst" id="szSt"></span></div>
+    <div id="szList" style="margin-top:12px"></div>
+    <h2 style="margin-top:22px">Mettre les titres dans Deezer avec Tune My Music</h2>
+    <p class="hint tip" style="margin-top:0">1. Copie la liste des titres cochés. 2. Ouvre Tune My Music et colle-la. 3. Choisis Deezer, connecte-toi, puis donne le nom « Découvertes Instagram » à la playlist.</p>
+    <div class="szrow"><button class="primary" id="szCopy">Copier la liste</button><a class="tmm" id="szOpen" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener">Ouvrir Tune My Music</a></div>
+  </section>
+</div>
+<div class="page" id="pg3">
   <section>
     <h2>Classement des artistes dans tes playlists</h2>
     <p class="sub tip" style="margin:0 0 14px">Compte le nombre de titres distincts par artiste (chaque titre compté une seule fois, même présent dans plusieurs playlists).</p>
@@ -156,22 +176,7 @@
     </div>
     <div id="artistStats" style="margin-top:16px"></div>
   </section>
-
-  <section class="sz" id="szSection">
-    <h2>Shazam vers Deezer</h2>
-    <p class="sub tip" style="margin:0 0 14px">Ajoute des captures d'écran de ta bibliothèque Shazam (ou colle une liste « Artiste - Titre »). La page retrouve les titres sur Deezer. Astuce : active « Auto Shazam » dans Shazam (appui long sur le gros bouton) pour qu'il écoute en tâche de fond pendant que tu scrolles.</p>
-    <label for="szShots">Captures d'écran</label>
-    <input type="file" id="szShots" accept="image/*" multiple>
-    <div class="szrow"><button class="ghost" id="szOcr">Lire les captures</button><span class="szst" id="szOcrSt"></span></div>
-    <label for="szSrc" style="margin-top:14px">Liste des titres (une ligne par titre, vérifie et corrige avant de chercher)</label>
-    <textarea id="szSrc" placeholder="Daft Punk - Get Lucky&#10;Dua Lipa - Houdini"></textarea>
-    <div class="szrow"><button class="primary" id="szGo">Chercher sur Deezer</button><button class="ghost" id="szClr">Vider</button><span class="szst" id="szSt"></span></div>
-    <div id="szList" style="margin-top:12px"></div>
-    <div class="szrow"><button class="ghost" id="szAll">Tout cocher / décocher</button></div>
-    <h2 style="margin-top:22px">Mettre les titres dans Deezer avec Tune My Music</h2>
-    <p class="hint tip" style="margin-top:0">1. Copie la liste des titres cochés. 2. Ouvre Tune My Music et colle-la. 3. Choisis Deezer, connecte-toi, puis donne le nom « Découvertes Instagram » à la playlist.</p>
-    <div class="szrow"><button class="primary" id="szCopy">Copier la liste</button><button class="ghost" id="szCopyName">Copier le nom de la playlist</button><a class="tmm" id="szOpen" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener">Ouvrir Tune My Music</a></div>
-  </section>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
@@ -303,14 +308,6 @@ document.querySelectorAll('#sortRow .filterBtn').forEach(btn => {
     renderResults(lastResults);
   });
 });
-
-document.getElementById('copyLinks').onclick = () => {
-  const filtered = currentFilter === 'all' ? lastResults : lastResults.filter(r => (r.release.record_type||'').toLowerCase() === currentFilter);
-  const ordered = sortResults(filtered);
-  if(!ordered.length){ log('Rien à copier dans ce filtre.'); return; }
-  const text = ordered.map(r => r.release.link).join('\n');
-  navigator.clipboard.writeText(text).then(()=> log(`${ordered.length} lien(s) copié(s) (filtre: ${currentFilter}, tri: ${sortMode}).`));
-};
 
 async function getUserPlaylists(userId){
   let playlists = [];
@@ -476,11 +473,6 @@ async function nvCopy(auto){
   }catch(e){ fail(); }
 }
 document.getElementById('nvCopy').onclick = () => nvCopy(false);
-document.getElementById('nvName').onclick = () => {
-  navigator.clipboard.writeText('Nouveautés Deezer').then(
-    () => { document.getElementById('nvSt').textContent = 'Nom copié.'; },
-    () => { document.getElementById('nvSt').textContent = 'Copie refusée.'; });
-};
 
 // Remet toute la page dans son état initial (aucun affichage superflu)
 function resetAll(){
@@ -503,10 +495,11 @@ function resetAll(){
   $('statsProgress').style.display = 'none';
   $('statsProgressFill').style.width = '0%';
   $('statsProgressLabel').textContent = '';
-  $('szClr').onclick();
+  window.szReset();
   $('szShots').value = '';
   $('szOcrSt').textContent = '';
   document.querySelectorAll('.tip.show').forEach(t => t.classList.remove('show'));
+  showPage(0);
 }
 // Clic sur « Ouvrir Tune My Music » : copie la liste puis remet la page à zéro
 document.getElementById('nvOpen').addEventListener('click', () => {
@@ -635,12 +628,12 @@ runBtn.onclick = async () => {
   }
   $('szList').addEventListener('change', e=>{ const i=e.target.getAttribute('data-i'); if(i!==null) rows[i].on=e.target.checked; });
   $('szSrc').addEventListener('input', save);
-  $('szClr').onclick = ()=>{ $('szSrc').value=''; rows=[]; draw(); $('szSt').textContent=''; save(); };
+  window.szReset = ()=>{ $('szSrc').value=''; rows=[]; draw(); $('szSt').textContent=''; save(); };
 
   async function runSearch(){
     const items = parse($('szSrc').value); save();
     if(!items.length){ $('szSt').textContent='Rien à chercher.'; return false; }
-    $('szGo').disabled=true; rows=[]; draw();
+    rows=[]; draw();
     for(let i=0;i<items.length;i++){
       $('szSt').textContent = `Recherche ${i+1} / ${items.length}`;
       try{ const h = await find(items[i]); rows.push({t:items[i].t, a:items[i].a, hit:h, on:!!h}); }
@@ -649,11 +642,8 @@ runBtn.onclick = async () => {
     }
     const found = rows.filter(r=>r.hit).length, miss = rows.length-found;
     $('szSt').textContent = `${found} trouvé(s)` + (miss ? `, ${miss} introuvable(s) (ignorés)` : '');
-    $('szGo').disabled=false;
     return found>0;
   }
-  $('szGo').onclick = runSearch;
-  $('szAll').onclick = ()=>{ const any=rows.some(r=>r.hit&&r.on); rows.forEach(r=>{ if(r.hit) r.on=!any; }); draw(); };
   function copyList(auto){
     const t = rows.filter(r=>r.hit&&r.on).map(r=>`${r.hit.artist.name} - ${r.hit.title}`).join('\n');
     if(!t){ $('szSt').textContent='Aucun titre coché.'; return Promise.resolve(); }
@@ -671,9 +661,6 @@ runBtn.onclick = async () => {
     try{ navigator.clipboard.writeText(sel.map(r=>`${r.hit.artist.name} - ${r.hit.title}`).join('\n')).catch(()=>{}); }catch(e){}
     resetAll();
   });
-  $('szCopyName').onclick = ()=>{
-    navigator.clipboard.writeText('Découvertes Instagram').then(()=>{ $('szSt').textContent='Nom copié.'; }, ()=>{ $('szSt').textContent='Copie refusée.'; });
-  };
 
   const NOISE=/^(biblioth[eè]que|ma biblioth|mes shazams?|shazam|aujourd|hier|ce mois|cette semaine|tout|titres?|d[eé]couvrir|rechercher|musique|accueil|auto shazam|\d{1,2}[:h.]\d{2}|\d+\s*(min|h|j|sem))/i;
   const clean = l => l.replace(/[|\[\]{}_•·»«]+/g,' ').replace(/\s+/g,' ').trim();
@@ -681,7 +668,7 @@ runBtn.onclick = async () => {
     const files = $('szShots').files;
     if(!files.length){ $('szOcrSt').textContent='Choisis d\'abord des images.'; return false; }
     if(typeof Tesseract==='undefined'){ $('szOcrSt').textContent='Lecteur indisponible : vérifie ta connexion internet.'; return false; }
-    $('szOcr').disabled=true; const found=[]; let ok=true;
+    const found=[]; let ok=true;
     try{
       for(let i=0;i<files.length;i++){
         $('szOcrSt').textContent = `Capture ${i+1} / ${files.length}…`;
@@ -693,10 +680,8 @@ runBtn.onclick = async () => {
       $('szSrc').value = (cur?cur+'\n':'') + found.join('\n'); save();
       $('szOcrSt').textContent = `${found.length} titres lus.`;
     }catch(e){ $('szOcrSt').textContent='Lecture impossible : '+e.message; ok=false; }
-    $('szOcr').disabled=false;
     return ok && found.length>0;
   }
-  $('szOcr').onclick = runOcr;
   // Enchaînement automatique : choix des captures -> lecture -> recherche Deezer -> copie
   $('szShots').addEventListener('change', async ()=>{
     if(!$('szShots').files.length) return;
@@ -707,6 +692,27 @@ runBtn.onclick = async () => {
 })();
 </script>
 <script>
+// Une page à la fois : swipe gauche = page suivante, swipe droite = page précédente
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var cur = 0;
+  window.showPage = function(n){
+    cur = Math.max(0, Math.min(pages.length-1, n));
+    pages.forEach(function(p,i){ p.classList.toggle('on', i===cur); });
+    window.scrollTo(0,0);
+  };
+  var sx=0, sy=0, ok=false;
+  document.addEventListener('touchstart', function(e){
+    var t = e.target;
+    ok = !(t.closest && t.closest('audio,input,textarea'));
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(!ok) return;
+    var p = e.changedTouches[0], dx = p.clientX-sx, dy = p.clientY-sy;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > 1.5*Math.abs(dy)) window.showPage(cur + (dx<0 ? 1 : -1));
+  }, {passive:true});
+})();
 // Appui long sur un titre : affiche / masque le texte d'aide juste en dessous
 (function(){
   document.querySelectorAll('h1,h2').forEach(function(h){
