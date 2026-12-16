@@ -221,12 +221,47 @@ async function getAllFollowedArtists(userId){
   let artists = [];
   let url = `${API}/user/${userId}/artists?limit=100`;
   while(url){
-    const data = await jsonp(url);
+    const data = await jsonpRetry(url);
     if(data.data) artists = artists.concat(data.data);
     url = data.next || null;
     await sleep(100);
   }
   return artists;
+}
+
+// --- Détection des nouveautés : débit contrôlé (quota Deezer ~50 requêtes / 5 s) + nouvelles tentatives ---
+const rlTimes = [];
+async function rlWait(){
+  const WIN = 5000, MAX = 40;
+  for(;;){
+    const now = Date.now();
+    while(rlTimes.length && now - rlTimes[0] > WIN) rlTimes.shift();
+    if(rlTimes.length < MAX){ rlTimes.push(now); return; }
+    await sleep(WIN - (now - rlTimes[0]) + 20);
+  }
+}
+async function jsonpRetry(url, tries){
+  tries = tries || 4;
+  let last;
+  for(let a=0;a<tries;a++){
+    await rlWait();
+    try{ return await jsonp(url); }
+    catch(e){ last = e; await sleep(1000*(a+1)); }
+  }
+  throw last;
+}
+// Toutes les sorties récentes d'un artiste (et pas seulement la dernière parmi 5)
+async function getRecentReleases(artistId, cutoff){
+  let url = `${API}/artist/${artistId}/albums?limit=100`;
+  const out = []; let pages = 0;
+  while(url && pages < 6){
+    const d = await jsonpRetry(url); pages++;
+    if(d && d.data){
+      for(const a of d.data){ if(a.release_date && a.release_date >= cutoff) out.push(a); }
+    }
+    url = (d && d.next) || null;
+  }
+  return out;
 }
 
 async function getLatestRelease(artistId){
@@ -539,23 +574,29 @@ runBtn.onclick = async () => {
     const artists = await getAllFollowedArtists(userId);
     log(`${artists.length} artiste(s) suivi(s) trouvé(s).`);
 
-    for(let i=0;i<artists.length;i++){
-      const artist = artists[i];
-      progressLabel.textContent = `${i+1} / ${artists.length} — ${artist.name}`;
-      progressFill.style.width = Math.round(((i+1)/artists.length)*100) + '%';
-      try{
-        const latest = await getLatestRelease(artist.id);
-        if(latest && latest.release_date){
-          const isRecent = latest.release_date >= cutoff;
-          if(isRecent){
-            results.push({ artist, release: latest });
+    let done = 0;
+    const seenId = new Set(); const seenKey = new Set();
+    const queue = artists.slice();
+    const worker = async () => {
+      while(queue.length){
+        const artist = queue.shift();
+        try{
+          const rels = await getRecentReleases(artist.id, cutoff);
+          for(const rel of rels){
+            const key = artist.id + '|' + (rel.title || '').toLowerCase().trim();
+            if(seenId.has(rel.id) || seenKey.has(key)) continue;
+            seenId.add(rel.id); seenKey.add(key);
+            results.push({ artist, release: rel });
           }
+        }catch(e){
+          log(`Erreur sur ${artist.name} : ${e.message}`, 'error');
         }
-      }catch(e){
-        log(`Erreur sur ${artist.name} : ${e.message}`, 'error');
+        done++;
+        progressLabel.textContent = `${done} / ${artists.length} — ${artist.name}`;
+        progressFill.style.width = Math.round((done/artists.length)*100) + '%';
       }
-      await sleep(120);
-    }
+    };
+    await Promise.all(Array.from({length: 6}, worker));
     lastResults = results;
     document.getElementById('filterRow').style.display = 'flex';
     document.getElementById('sortRow').style.display = 'flex';
