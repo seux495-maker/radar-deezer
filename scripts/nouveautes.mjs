@@ -1,0 +1,123 @@
+// Robot du vendredi : récupère les singles et EP récents des artistes suivis
+// et les enregistre dans nouveautes.json (lu ensuite par la page).
+import { readFile, writeFile } from 'node:fs/promises';
+
+const USER = process.env.DEEZER_USER || '533606845';
+const FILE = 'nouveautes.json';
+const API = 'https://api.deezer.com';
+const KEEP_DAYS = 56; // on garde 8 semaines
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Débit contrôlé : Deezer limite à ~50 requêtes / 5 s
+const times = [];
+async function rl(){
+  const WIN = 5000, MAX = 40;
+  for(;;){
+    const now = Date.now();
+    while(times.length && now - times[0] > WIN) times.shift();
+    if(times.length < MAX){ times.push(now); return; }
+    await sleep(WIN - (now - times[0]) + 20);
+  }
+}
+async function get(url, tries = 5){
+  let last;
+  for(let a = 0; a < tries; a++){
+    await rl();
+    try{
+      const r = await fetch(url);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      if(d && d.error) throw new Error(d.error.message || JSON.stringify(d.error));
+      return d;
+    }catch(e){ last = e; await sleep(1500 * (a + 1)); }
+  }
+  throw last;
+}
+
+let db = { updated: null, releases: [] };
+try{ db = JSON.parse(await readFile(FILE, 'utf8')); }catch(e){}
+if(!Array.isArray(db.releases)) db.releases = [];
+
+const now = new Date();
+const nowIso = now.toISOString();
+const today = nowIso.slice(0, 10);
+// Recherche depuis la dernière synchro (avec 3 jours de marge), entre 10 et 60 jours
+let lookback = 14;
+if(db.updated){
+  const days = Math.ceil((now - new Date(db.updated)) / 86400000) + 3;
+  lookback = Math.min(60, Math.max(10, days));
+}
+const cutoff = new Date(now - lookback * 86400000).toISOString().slice(0, 10);
+console.log(`Recherche des sorties du ${cutoff} au ${today} (${lookback} jours)`);
+
+// Artistes suivis
+let artists = [];
+for(let url = `${API}/user/${USER}/artists?limit=100`; url;){
+  const d = await get(url);
+  artists = artists.concat(d.data || []);
+  url = d.next || null;
+}
+if(!artists.length){ console.error('Aucun artiste suivi trouvé : arrêt.'); process.exit(1); }
+console.log(`${artists.length} artistes suivis`);
+
+// Singles et EP récents de chaque artiste
+async function recent(artist){
+  const out = [];
+  let url = `${API}/artist/${artist.id}/albums?limit=100`, pages = 0;
+  while(url && pages < 6){
+    const d = await get(url); pages++;
+    for(const a of d.data || []){
+      const t = (a.record_type || '').toLowerCase();
+      if((t === 'single' || t === 'ep') && a.release_date && a.release_date >= cutoff && a.release_date <= today){
+        out.push({ ...a, _type: t });
+      }
+    }
+    url = d.next || null;
+  }
+  return out;
+}
+
+const known = new Set(db.releases.map(r => String(r.id)));
+const knownKey = new Set(db.releases.map(r => (r.artist + '|' + r.title).toLowerCase().trim()));
+const added = [];
+let errors = 0;
+const queue = artists.slice();
+async function worker(){
+  while(queue.length){
+    const artist = queue.shift();
+    try{
+      for(const rel of await recent(artist)){
+        const key = (artist.name + '|' + rel.title).toLowerCase().trim();
+        if(known.has(String(rel.id)) || knownKey.has(key)) continue;
+        known.add(String(rel.id)); knownKey.add(key);
+        // titres de la sortie
+        let tracks = [];
+        for(let url = `${API}/album/${rel.id}/tracks?limit=100`; url;){
+          const d = await get(url);
+          tracks = tracks.concat(d.data || []);
+          url = d.next || null;
+        }
+        const lines = [...new Set(tracks.map(t => `${(t.artist && t.artist.name) || artist.name} - ${t.title}`))];
+        if(!lines.length) continue;
+        added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: lines });
+      }
+    }catch(e){
+      errors++;
+      console.error(`Erreur sur ${artist.name} : ${e.message}`);
+    }
+  }
+}
+await Promise.all(Array.from({ length: 6 }, worker));
+
+// Trop d'erreurs : on n'écrit rien pour ne pas perdre de sorties (le vendredi suivant rattrapera)
+if(errors > artists.length * 0.2){
+  console.error(`${errors} erreurs sur ${artists.length} artistes : fichier non modifié.`);
+  process.exit(1);
+}
+
+const keepCutoff = new Date(now - KEEP_DAYS * 86400000).toISOString().slice(0, 10);
+db.releases = db.releases.concat(added).filter(r => r.date >= keepCutoff);
+db.updated = nowIso;
+db.userId = USER;
+await writeFile(FILE, JSON.stringify(db, null, 1) + '\n');
+console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s), ${db.releases.length} au total, ${errors} erreur(s).`);
