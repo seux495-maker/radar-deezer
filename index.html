@@ -67,6 +67,10 @@
   .statBarBg{flex:1; height:6px; background:#0F0D14; border-radius:4px; overflow:hidden; margin:0 8px}
   .statBarFill{height:100%; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
   .statCount{font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--accent2); width:36px; text-align:right; flex-shrink:0}
+  /* --- Singles et EP du vendredi --- */
+  .wk{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px}
+  .wk .st{flex-basis:100%; font-size:0.82rem; color:var(--ink-dim)}
+  .wk a.tmm{display:inline-block; font-weight:600; font-size:0.9rem; border-radius:7px; padding:10px 16px; text-decoration:none; color:#fff; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
   /* --- Une page à la fois (swipe) --- */
   .page{display:none}
   .page.on{display:block}
@@ -104,6 +108,12 @@
 <div class="page on" id="pg1">
   <h1>Radar Nouveautés</h1>
   <p class="sub tip">Lit ton profil Deezer public et liste les dernières sorties (titres/albums) de tes artistes suivis. Aucune connexion requise, aucune donnée envoyée nulle part.</p>
+
+  <div class="wk" id="wkBox">
+    <button class="primary" id="wkBtn" disabled>Chargement…</button>
+    <a class="tmm" id="wkOpen" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener" style="display:none">Ouvrir Tune My Music</a>
+    <div class="st" id="wkSt"></div>
+  </div>
 
   <section>
     <div class="row">
@@ -443,7 +453,7 @@ document.getElementById('statsBtn').onclick = async () => {
       counts.get(t.artistId).count++;
     }
 
-    const ranked = Array.from(counts.values()).sort((a,b) => b.count - a.count).slice(0, 30);
+    const ranked = Array.from(counts.values()).sort((a,b) => b.count - a.count).slice(0, 100);
     renderStats(ranked);
     fullArtistCounts = counts;
     if(lastResults.length){ renderResults(lastResults); }
@@ -554,6 +564,58 @@ document.getElementById('nvOpen').addEventListener('click', () => {
   try{ navigator.clipboard.writeText(lines.join('\n')).catch(()=>{}); }catch(e){}
   resetAll();
 });
+
+// --- Singles et EP du vendredi (fichier nouveautes.json écrit chaque vendredi par le robot GitHub) ---
+let wkData = null;
+const WK_KEY = 'wkTaken';
+function wkTaken(){ try{ return localStorage.getItem(WK_KEY) || ''; }catch(e){ return ''; } }
+function wkPending(){
+  const t = wkTaken();
+  const rels = wkData ? wkData.releases.filter(r => r.found > t) : [];
+  const lines = []; const seen = new Set(); const days = new Set();
+  for(const r of rels){
+    days.add(r.found.slice(0, 10));
+    for(const l of r.tracks){ const k = l.toLowerCase(); if(!seen.has(k)){ seen.add(k); lines.push(l); } }
+  }
+  return { lines, days: Array.from(days).sort() };
+}
+function wkFmt(iso, withDay){
+  const o = withDay ? { weekday:'short', day:'numeric', month:'short' } : { day:'numeric', month:'short' };
+  o.timeZone = 'Europe/Paris';
+  return new Date(iso).toLocaleDateString('fr-FR', o);
+}
+function wkRefresh(){
+  const b = document.getElementById('wkBtn'), o = document.getElementById('wkOpen');
+  document.getElementById('wkSt').textContent = '';
+  if(!wkData){ b.textContent = 'Pas encore de synchro du vendredi'; b.disabled = true; o.style.display = 'none'; return; }
+  const p = wkPending();
+  if(!p.lines.length){ b.textContent = `Rien de nouveau (dernière synchro : ${wkFmt(wkData.updated, true)})`; b.disabled = true; o.style.display = 'none'; return; }
+  b.disabled = false; o.style.display = 'inline-block';
+  b.textContent = `Singles et EP en attente : ${p.lines.length} titre(s) (synchro du ${p.days.map(d => wkFmt(d)).join(', ')})`;
+}
+function wkCopy(){
+  const p = wkPending(), st = document.getElementById('wkSt');
+  if(!p.lines.length) return false;
+  const n = p.lines.length;
+  try{
+    navigator.clipboard.writeText(p.lines.join('\n')).then(
+      () => { st.textContent = `${n} titre(s) copiés : colle-les dans Tune My Music.`; },
+      () => { st.textContent = 'Copie refusée.'; });
+  }catch(e){ st.textContent = 'Copie refusée.'; }
+  return true;
+}
+document.getElementById('wkBtn').onclick = wkCopy;
+// « Ouvrir Tune My Music » : copie la liste, marque les titres comme récupérés, remet la page à zéro
+document.getElementById('wkOpen').addEventListener('click', () => {
+  if(!wkCopy()) return;
+  try{ localStorage.setItem(WK_KEY, wkData.updated); }catch(e){}
+  resetAll();
+  wkRefresh();
+});
+fetch('nouveautes.json?t=' + Date.now(), { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { wkData = (d && Array.isArray(d.releases)) ? d : null; wkRefresh(); })
+  .catch(() => { wkData = null; wkRefresh(); });
 
 const runBtn = document.getElementById('runBtn');
 log('Page chargée — version JSONP v2.');
