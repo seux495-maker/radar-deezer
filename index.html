@@ -84,6 +84,7 @@
   .sz .item.miss b{color:var(--err)}
   .sz .item a{color:var(--accent2)}
   .sz .item audio{height:30px; max-width:110px}
+  .sz a.tmm{display:inline-block; font-weight:600; font-size:0.9rem; border-radius:7px; padding:10px 16px; text-decoration:none; color:#fff; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
 </style>
 </head>
 <body>
@@ -151,13 +152,10 @@
     <textarea id="szSrc" placeholder="Daft Punk - Get Lucky&#10;Dua Lipa - Houdini"></textarea>
     <div class="szrow"><button class="primary" id="szGo">Chercher sur Deezer</button><button class="ghost" id="szClr">Vider</button><span class="szst" id="szSt"></span></div>
     <div id="szList" style="margin-top:12px"></div>
-    <div class="szrow"><button class="ghost" id="szAll">Tout cocher / décocher</button><button class="ghost" id="szCopy">Copier les liens Deezer</button></div>
-    <label for="szName" style="margin-top:18px">Créer une playlist (optionnel)</label>
-    <input type="text" id="szName" value="Découvertes Instagram">
-    <label for="szTok" style="margin-top:10px">Jeton d'accès Deezer</label>
-    <input type="password" id="szTok" autocomplete="off" placeholder="Colle ici ton access_token (facultatif)">
-    <div class="szrow"><button class="primary" id="szMk">Créer la playlist Deezer</button><span class="szst" id="szMkSt"></span></div>
-    <p class="hint">Sans jeton, utilise « Copier les liens Deezer » puis ajoute les titres à la main ou colle la liste dans Tune My Music. La lecture des captures nécessite internet au premier lancement.</p>
+    <div class="szrow"><button class="ghost" id="szAll">Tout cocher / décocher</button></div>
+    <h2 style="margin-top:22px">Mettre les titres dans Deezer avec Tune My Music</h2>
+    <p class="hint" style="margin-top:0">1. Copie la liste des titres cochés. 2. Ouvre Tune My Music et colle-la. 3. Choisis Deezer, connecte-toi, puis donne le nom « Découvertes Instagram » à la playlist.</p>
+    <div class="szrow"><button class="primary" id="szCopy">Copier la liste</button><button class="ghost" id="szCopyName">Copier le nom de la playlist</button><a class="tmm" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener">Ouvrir Tune My Music</a></div>
   </section>
 </div>
 
@@ -532,9 +530,12 @@ runBtn.onclick = async () => {
   };
   $('szAll').onclick = ()=>{ const any=rows.some(r=>r.hit&&r.on); rows.forEach(r=>{ if(r.hit) r.on=!any; }); draw(); };
   $('szCopy').onclick = ()=>{
-    const t = rows.filter(r=>r.hit&&r.on).map(r=>`${r.hit.artist.name} - ${r.hit.title} ${r.hit.link}`).join('\n');
+    const t = rows.filter(r=>r.hit&&r.on).map(r=>`${r.hit.artist.name} - ${r.hit.title}`).join('\n');
     if(!t){ $('szSt').textContent='Aucun titre coché.'; return; }
-    navigator.clipboard.writeText(t).then(()=>{ $('szSt').textContent='Liste copiée.'; }, ()=>{ $('szSt').textContent='Copie refusée.'; });
+    navigator.clipboard.writeText(t).then(()=>{ $('szSt').textContent='Liste copiée : colle-la dans Tune My Music.'; }, ()=>{ $('szSt').textContent='Copie refusée.'; });
+  };
+  $('szCopyName').onclick = ()=>{
+    navigator.clipboard.writeText('Découvertes Instagram').then(()=>{ $('szSt').textContent='Nom copié.'; }, ()=>{ $('szSt').textContent='Copie refusée.'; });
   };
 
   const NOISE=/^(biblioth[eè]que|ma biblioth|mes shazams?|shazam|aujourd|hier|ce mois|cette semaine|tout|titres?|d[eé]couvrir|rechercher|musique|accueil|auto shazam|\d{1,2}[:h.]\d{2}|\d+\s*(min|h|j|sem))/i;
@@ -556,23 +557,6 @@ runBtn.onclick = async () => {
       $('szOcrSt').textContent = `${found.length} titres lus. Corrige la liste si besoin.`;
     }catch(e){ $('szOcrSt').textContent='Lecture impossible : '+e.message; }
     $('szOcr').disabled=false;
-  };
-
-  $('szMk').onclick = async ()=>{
-    const tok=$('szTok').value.trim(), ids=rows.filter(r=>r.hit&&r.on).map(r=>r.hit.id);
-    if(!tok){ $('szMkSt').textContent='Colle d\'abord ton jeton.'; return; }
-    if(!ids.length){ $('szMkSt').textContent='Aucun titre coché.'; return; }
-    $('szMk').disabled=true; $('szMkSt').textContent='Création…';
-    try{
-      const p = await jsonp(`${API}/user/me/playlists?request_method=post&title=${encodeURIComponent($('szName').value||'Playlist')}&access_token=${encodeURIComponent(tok)}`);
-      if(!p || !p.id) throw new Error('refus de Deezer');
-      for(let i=0;i<ids.length;i+=50){
-        await jsonp(`${API}/playlist/${p.id}/tracks?request_method=post&songs=${ids.slice(i,i+50).join(',')}&access_token=${encodeURIComponent(tok)}`);
-        await sleep(300);
-      }
-      $('szMkSt').innerHTML = `Playlist créée : <a href="https://www.deezer.com/playlist/${p.id}" target="_blank" rel="noopener" style="color:var(--accent2)">ouvrir</a>`;
-    }catch(e){ $('szMkSt').textContent='Échec : '+e.message; }
-    $('szMk').disabled=false;
   };
 })();
 </script>
