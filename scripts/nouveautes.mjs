@@ -1,5 +1,6 @@
 // Robot du vendredi : récupère les singles et EP récents des artistes suivis
 // et les enregistre dans nouveautes.json (lu ensuite par la page).
+// Chaque titre est vérifié : sa date de sortie doit être dans la période recherchée.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const USER = process.env.DEEZER_USER || '533606845';
@@ -60,7 +61,7 @@ for(let url = `${API}/user/${USER}/artists?limit=100`; url;){
 if(!artists.length){ console.error('Aucun artiste suivi trouvé : arrêt.'); process.exit(1); }
 console.log(`${artists.length} artistes suivis`);
 
-// Singles et EP récents de chaque artiste
+// Singles et EP récents de chaque artiste (date de sortie de la sortie dans la période)
 async function recent(artist){
   const out = [];
   let url = `${API}/artist/${artist.id}/albums?limit=100`, pages = 0;
@@ -77,9 +78,23 @@ async function recent(artist){
   return out;
 }
 
+// Vérification de la date de sortie d'un titre.
+// Écarté seulement si sa date est connue ET antérieure à la période (ancien titre repris dans une sortie récente).
+async function trackDateOk(track){
+  try{
+    const d = await get(`${API}/track/${track.id}`);
+    const rd = d && d.release_date;
+    if(!rd || rd.startsWith('0000')) return { ok: true, date: null };
+    return { ok: rd >= cutoff && rd <= today, date: rd };
+  }catch(e){
+    return { ok: true, date: null }; // en cas d'erreur on garde le titre plutôt que de le perdre
+  }
+}
+
 const known = new Set(db.releases.map(r => String(r.id)));
 const knownKey = new Set(db.releases.map(r => (r.artist + '|' + r.title).toLowerCase().trim()));
 const added = [];
+const dropped = [];
 let errors = 0;
 const queue = artists.slice();
 async function worker(){
@@ -97,7 +112,15 @@ async function worker(){
           tracks = tracks.concat(d.data || []);
           url = d.next || null;
         }
-        const lines = [...new Set(tracks.map(t => `${(t.artist && t.artist.name) || artist.name} - ${t.title}`))];
+        // vérification de la date de chaque titre
+        const kept = [];
+        for(const t of tracks){
+          const v = await trackDateOk(t);
+          const line = `${(t.artist && t.artist.name) || artist.name} - ${t.title}`;
+          if(v.ok) kept.push(line);
+          else dropped.push(`${line} (sorti le ${v.date}, sortie "${rel.title}" du ${rel.release_date})`);
+        }
+        const lines = [...new Set(kept)];
         if(!lines.length) continue;
         added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: lines });
       }
@@ -120,4 +143,10 @@ db.releases = db.releases.concat(added).filter(r => r.date >= keepCutoff);
 db.updated = nowIso;
 db.userId = USER;
 await writeFile(FILE, JSON.stringify(db, null, 1) + '\n');
-console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s), ${db.releases.length} au total, ${errors} erreur(s).`);
+
+const dates = added.map(r => r.date).sort();
+console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s)` + (dates.length ? ` (sorties datées du ${dates[0]} au ${dates[dates.length - 1]})` : '') + `, ${db.releases.length} au total, ${errors} erreur(s).`);
+if(dropped.length){
+  console.log(`${dropped.length} titre(s) écarté(s) car sortis avant le ${cutoff} :`);
+  for(const l of dropped) console.log(' - ' + l);
+}
