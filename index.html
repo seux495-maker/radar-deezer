@@ -572,12 +572,14 @@ function wkTaken(){ try{ return localStorage.getItem(WK_KEY) || ''; }catch(e){ r
 function wkPending(){
   const t = wkTaken();
   const rels = wkData ? wkData.releases.filter(r => r.found > t) : [];
-  const lines = []; const seen = new Set(); const days = new Set();
+  const lines = []; const seen = new Set(); const days = new Set(); const dates = [];
   for(const r of rels){
     days.add(r.found.slice(0, 10));
+    if(r.date) dates.push(r.date);
     for(const l of r.tracks){ const k = l.toLowerCase(); if(!seen.has(k)){ seen.add(k); lines.push(l); } }
   }
-  return { lines, days: Array.from(days).sort() };
+  dates.sort();
+  return { lines, days: Array.from(days).sort(), from: dates[0] || null, to: dates[dates.length - 1] || null };
 }
 function wkFmt(iso, withDay){
   const o = withDay ? { weekday:'short', day:'numeric', month:'short' } : { day:'numeric', month:'short' };
@@ -591,7 +593,8 @@ function wkRefresh(){
   const p = wkPending();
   if(!p.lines.length){ b.textContent = `Rien de nouveau (dernière synchro : ${wkFmt(wkData.updated, true)})`; b.disabled = true; o.style.display = 'none'; return; }
   b.disabled = false; o.style.display = 'inline-block';
-  b.textContent = `Singles et EP en attente : ${p.lines.length} titre(s) (synchro du ${p.days.map(d => wkFmt(d)).join(', ')})`;
+  const per = p.from ? (p.from === p.to ? `sortie du ${wkFmt(p.from)}` : `sorties du ${wkFmt(p.from)} au ${wkFmt(p.to)}`) : '';
+  b.textContent = `Singles et EP en attente : ${p.lines.length} titre(s) (${per ? per + ' · ' : ''}synchro du ${p.days.map(d => wkFmt(d)).join(', ')})`;
 }
 function wkCopy(){
   const p = wkPending(), st = document.getElementById('wkSt');
