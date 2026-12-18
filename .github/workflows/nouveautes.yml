@@ -2,7 +2,7 @@ name: Nouveautés du vendredi
 
 on:
   schedule:
-    - cron: '0 19 * * 5'   # chaque vendredi à 19 h UTC (20 h ou 21 h en France)
+    - cron: '17 19 * * 5'   # chaque vendredi à 19 h 17 UTC (20 h 17 ou 21 h 17 en France)
   workflow_dispatch:        # lancement manuel possible depuis l'onglet Actions
 
 permissions:
