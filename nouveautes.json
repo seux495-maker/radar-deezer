@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:54:54.385Z",
+ "updated": "2026-12-23T12:10:34.593Z",
  "releases": [
   {
    "id": 1156564171,
@@ -1609,6 +1609,598 @@
    "found": "2026-12-16T22:54:54.385Z",
    "tracks": [
     "Hardwell - Do Or Die"
+   ]
+  },
+  {
+   "id": 1161521011,
+   "artist": "Mandyspie",
+   "title": "Rien d'spécial",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Mandyspie - Rien d'spécial"
+   ]
+  },
+  {
+   "id": 1165270832,
+   "artist": "Anitta",
+   "title": "El Gato",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Anitta - El Gato"
+   ]
+  },
+  {
+   "id": 1174464352,
+   "artist": "Asher",
+   "title": "Between Us",
+   "type": "single",
+   "date": "2026-12-22",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Asher - Between Us"
+   ]
+  },
+  {
+   "id": 1166036892,
+   "artist": "Lous and The Yakuza",
+   "title": "Lonely",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Lous and The Yakuza - Lonely"
+   ]
+  },
+  {
+   "id": 1172156042,
+   "artist": "Asher",
+   "title": "Thoda Sa Tu",
+   "type": "single",
+   "date": "2026-12-16",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Asher - Thoda Sa Tu"
+   ]
+  },
+  {
+   "id": 1172176762,
+   "artist": "Asher",
+   "title": "Teri Khamoshi",
+   "type": "single",
+   "date": "2026-12-16",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Asher - Teri Khamoshi"
+   ]
+  },
+  {
+   "id": 1172629832,
+   "artist": "Asher",
+   "title": "Chand Vargi",
+   "type": "single",
+   "date": "2026-12-16",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Asher - Chand Vargi"
+   ]
+  },
+  {
+   "id": 1172635542,
+   "artist": "Asher",
+   "title": "Tu Aafat Si",
+   "type": "single",
+   "date": "2026-12-16",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Asher - Tu Aafat Si"
+   ]
+  },
+  {
+   "id": 1172144202,
+   "artist": "OneRepublic",
+   "title": "Lean (PUBG MOBILE 2026 THEME SONG)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "OneRepublic - Lean (PUBG MOBILE 2026 THEME SONG)"
+   ]
+  },
+  {
+   "id": 1174330012,
+   "artist": "Asher",
+   "title": "Archangel Asher",
+   "type": "single",
+   "date": "2026-12-15",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Asher - Archangel Asher"
+   ]
+  },
+  {
+   "id": 915141641,
+   "artist": "AViVA",
+   "title": "Surveillance",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "AViVA - Surveillance"
+   ]
+  },
+  {
+   "id": 1155371521,
+   "artist": "Alok",
+   "title": "Shawty (Low Low Low)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Alok - Shawty (Low Low Low)"
+   ]
+  },
+  {
+   "id": 1103561832,
+   "artist": "AViVA",
+   "title": "Animal",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "AViVA - Animal"
+   ]
+  },
+  {
+   "id": 1167278562,
+   "artist": "Bigflo & Oli",
+   "title": "le Vrai Oli",
+   "type": "single",
+   "date": "2026-12-17",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Bigflo & Oli - le Vrai Oli"
+   ]
+  },
+  {
+   "id": 1149022591,
+   "artist": "BLR",
+   "title": "If You Only Knew x Bonaire",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "BLR - If You Only Knew x Bonaire",
+    "BLR - If You Only Knew x Bonaire (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1175594471,
+   "artist": "BISHØP",
+   "title": "Spiderwaltz",
+   "type": "single",
+   "date": "2026-12-23",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "BISHØP - Spiderwaltz"
+   ]
+  },
+  {
+   "id": 1175410311,
+   "artist": "Emmi",
+   "title": "Maldito",
+   "type": "single",
+   "date": "2026-12-22",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Emmi - Maldito"
+   ]
+  },
+  {
+   "id": 1175411191,
+   "artist": "Emmi",
+   "title": "Que no pare",
+   "type": "single",
+   "date": "2026-12-22",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Emmi - Que no pare"
+   ]
+  },
+  {
+   "id": 1171408822,
+   "artist": "Julien Doré",
+   "title": "Porto-Vecchio (Live 2026)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Julien Doré - Porto-Vecchio (Live 2026)"
+   ]
+  },
+  {
+   "id": 1172576762,
+   "artist": "Madonna",
+   "title": "School (KAYTRANADA Remix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Madonna - School (KAYTRANADA Remix)",
+    "Madonna - School"
+   ]
+  },
+  {
+   "id": 1172499742,
+   "artist": "Rick Ross",
+   "title": "Carpe Diem",
+   "type": "single",
+   "date": "2026-12-16",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Seyi Vibez - Carpe Diem"
+   ]
+  },
+  {
+   "id": 1163739902,
+   "artist": "Kura",
+   "title": "星を越えて",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Kura - 星を越えて"
+   ]
+  },
+  {
+   "id": 1163740092,
+   "artist": "Kura",
+   "title": "恋するシグナル",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Kura - 恋するシグナル"
+   ]
+  },
+  {
+   "id": 1136944481,
+   "artist": "Luca Debonaire",
+   "title": "The Way I Feel",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Luca Debonaire - The Way I Feel"
+   ]
+  },
+  {
+   "id": 1161880312,
+   "artist": "Richard Grey",
+   "title": "XS",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Richard Grey - XS"
+   ]
+  },
+  {
+   "id": 1142695401,
+   "artist": "Luca Debonaire",
+   "title": "Starlight",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Luca Debonaire - Starlight"
+   ]
+  },
+  {
+   "id": 1149993401,
+   "artist": "Luca Debonaire",
+   "title": "My Friend",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Casablanca Edits - My Friend (Original Mix)"
+   ]
+  },
+  {
+   "id": 1154149921,
+   "artist": "Luca Debonaire",
+   "title": "Let's Dance (Come on Get Down)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Luca Debonaire - Let's Dance (Come on Get Down)"
+   ]
+  },
+  {
+   "id": 1164626082,
+   "artist": "Nico & Vinz",
+   "title": "Worship Song (fra P3 Live)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Nico & Vinz - Worship Song (fra P3 Live)",
+    "Nico & Vinz - Worship Song"
+   ]
+  },
+  {
+   "id": 1165112412,
+   "artist": "MOTi",
+   "title": "I'm No Better, Whatever",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "MOTi - I'm No Better, Whatever",
+    "MOTi - I'm No Better, Whatever (Version 2)"
+   ]
+  },
+  {
+   "id": 1120705852,
+   "artist": "Joey Dale",
+   "title": "Do You Hear Me (Instrumental Mix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Joey Dale - Do You Hear Me (Instrumental Mix)"
+   ]
+  },
+  {
+   "id": 1144662351,
+   "artist": "Joey Dale",
+   "title": "BLESSED",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Joey Dale - BLESSED"
+   ]
+  },
+  {
+   "id": 1175431931,
+   "artist": "Timbaland",
+   "title": "Tantsyuye",
+   "type": "single",
+   "date": "2026-12-23",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Lennon's Fiesta - Tantsyuye"
+   ]
+  },
+  {
+   "id": 1169805072,
+   "artist": "Kaskade",
+   "title": "Move for Me (Whethan Remix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Kaskade - Move for Me (Whethan Remix)"
+   ]
+  },
+  {
+   "id": 1173310032,
+   "artist": "Dirty South",
+   "title": "Body Count",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Dirty South - Body Count"
+   ]
+  },
+  {
+   "id": 1164516382,
+   "artist": "Danny Darko",
+   "title": "Aereoplano",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Danny Darko - Aereoplano"
+   ]
+  },
+  {
+   "id": 1166538072,
+   "artist": "Watermät",
+   "title": "Overdrive",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Watermät - Overdrive"
+   ]
+  },
+  {
+   "id": 1145488981,
+   "artist": "KSHMR",
+   "title": "Coming Home (VIP Mix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "KSHMR - Coming Home (VIP Mix)"
+   ]
+  },
+  {
+   "id": 1168171292,
+   "artist": "Ty Dolla $ign",
+   "title": "EZ(MNY) (feat. Joyce Wrice)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "EZMNY - EZ(MNY) (feat. Joyce Wrice)"
+   ]
+  },
+  {
+   "id": 1158901651,
+   "artist": "Jay Hardway",
+   "title": "Take Your Pills",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Jay Hardway - Take Your Pills"
+   ]
+  },
+  {
+   "id": 1158879011,
+   "artist": "Klaas",
+   "title": "As The Rush Comes",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Klaas - As The Rush Comes",
+    "Klaas - As The Rush Comes (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1166825462,
+   "artist": "Showtek",
+   "title": "Make Me Dream",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Showtek - Make Me Dream"
+   ]
+  },
+  {
+   "id": 1146422261,
+   "artist": "Blasterjaxx",
+   "title": "Vanity",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Blasterjaxx - Vanity"
+   ]
+  },
+  {
+   "id": 1161058011,
+   "artist": "Robin Schulz",
+   "title": "Eines Tages (feat. Barbara Thalheim)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Robin Schulz - Eines Tages (feat. Barbara Thalheim)"
+   ]
+  },
+  {
+   "id": 1170835352,
+   "artist": "Jason Derulo",
+   "title": "Hipnotique",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Jason Derülo - Hipnotique"
+   ]
+  },
+  {
+   "id": 1162602352,
+   "artist": "Kid Ink",
+   "title": "Twisted",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Kid Ink - Twisted"
+   ]
+  },
+  {
+   "id": 1165101452,
+   "artist": "GIMS",
+   "title": "Red Flag",
+   "type": "single",
+   "date": "2026-12-17",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Le Crime - Red Flag"
+   ]
+  },
+  {
+   "id": 1166537672,
+   "artist": "The Chainsmokers",
+   "title": "Light Year",
+   "type": "ep",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "The Chainsmokers - Take What You Need",
+    "The Chainsmokers - Baby",
+    "The Chainsmokers - The Middle",
+    "The Chainsmokers - I Will Wait For You"
+   ]
+  },
+  {
+   "id": 1166208582,
+   "artist": "David Guetta",
+   "title": "Gimme That Shit Hard",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "David Guetta - Gimme That Shit Hard",
+    "David Guetta - Gimme That Shit Hard (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1140626111,
+   "artist": "Wiz Khalifa",
+   "title": "My FiRST",
+   "type": "single",
+   "date": "2026-12-17",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Meechy Darko - My FiRST"
+   ]
+  },
+  {
+   "id": 1171479562,
+   "artist": "Jess Glynne",
+   "title": "Lie for You",
+   "type": "single",
+   "date": "2026-12-17",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Snakehips - Lie for You"
+   ]
+  },
+  {
+   "id": 1171480322,
+   "artist": "Jess Glynne",
+   "title": "Lie for You (René LaVice Remix)",
+   "type": "single",
+   "date": "2026-12-17",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Snakehips - Lie for You (René LaVice Remix)"
+   ]
+  },
+  {
+   "id": 1171480462,
+   "artist": "Jess Glynne",
+   "title": "Lie for You (Loco Dice Remix)",
+   "type": "single",
+   "date": "2026-12-17",
+   "found": "2026-12-23T12:10:34.593Z",
+   "tracks": [
+    "Snakehips - Lie for You (Loco Dice Remix)"
    ]
   }
  ],
