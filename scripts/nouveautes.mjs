@@ -48,8 +48,10 @@ if(db.updated){
   const days = Math.ceil((now - new Date(db.updated)) / 86400000) + 3;
   lookback = Math.min(60, Math.max(10, days));
 }
-const cutoff = new Date(now - lookback * 86400000).toISOString().slice(0, 10);
-console.log(`Recherche des sorties du ${cutoff} au ${today} (${lookback} jours)`);
+// Date de départ fixe : on ne remonte jamais avant le 18 déc. 2026 (inutile après quelques semaines)
+const START = '2026-12-18';
+const cutoff = [new Date(now - lookback * 86400000).toISOString().slice(0, 10), START].sort().pop();
+console.log(`Recherche des sorties du ${cutoff} au ${today}`);
 
 // Artistes suivis
 let artists = [];
