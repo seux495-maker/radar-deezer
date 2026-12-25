@@ -80,16 +80,29 @@ async function recent(artist){
   return out;
 }
 
-// Vérification de la date de sortie d'un titre.
-// Écarté seulement si sa date est connue ET antérieure à la période (ancien titre repris dans une sortie récente).
+// Année d'enregistrement lue dans le code ISRC du titre (ex. GBAYE9600123 -> 1996).
+// La date "release_date" d'un titre chez Deezer est celle de la sortie qui le contient : une sortie récente
+// qui reprend un vieux tube a donc une date récente. Le code ISRC, lui, garde l'année d'origine.
+function isrcYear(isrc){
+  const m = /^[A-Z]{2}[A-Z0-9]{3}(\d{2})\d{5}$/.exec(String(isrc || '').replace(/[-\s]/g, '').toUpperCase());
+  if(!m) return null;
+  const yy = Number(m[1]), cur = now.getUTCFullYear() % 100;
+  return yy <= cur + 1 ? 2000 + yy : 1900 + yy;
+}
+const MIN_YEAR = now.getUTCFullYear() - 1; // un titre enregistré avant l'année dernière n'est pas une nouveauté
+
+// Vérification d'un titre : écarté si son ISRC date d'avant l'année dernière
+// ou si sa date de sortie connue est hors période. En cas de doute ou d'erreur, on garde le titre.
 async function trackDateOk(track){
   try{
     const d = await get(`${API}/track/${track.id}`);
+    const y = isrcYear(d && d.isrc);
+    if(y !== null && y < MIN_YEAR) return { ok: false, why: `enregistré en ${y} (code ISRC ${d.isrc})` };
     const rd = d && d.release_date;
-    if(!rd || rd.startsWith('0000')) return { ok: true, date: null };
-    return { ok: rd >= cutoff && rd <= today, date: rd };
+    if(rd && !rd.startsWith('0000') && (rd < cutoff || rd > today)) return { ok: false, why: `date de sortie ${rd}` };
+    return { ok: true };
   }catch(e){
-    return { ok: true, date: null }; // en cas d'erreur on garde le titre plutôt que de le perdre
+    return { ok: true };
   }
 }
 
@@ -120,7 +133,7 @@ async function worker(){
           const v = await trackDateOk(t);
           const line = `${(t.artist && t.artist.name) || artist.name} - ${t.title}`;
           if(v.ok) kept.push(line);
-          else dropped.push(`${line} (sorti le ${v.date}, sortie "${rel.title}" du ${rel.release_date})`);
+          else dropped.push(`${line} (${v.why}, sortie "${rel.title}" du ${rel.release_date})`);
         }
         const lines = [...new Set(kept)];
         if(!lines.length) continue;
@@ -149,6 +162,6 @@ await writeFile(FILE, JSON.stringify(db, null, 1) + '\n');
 const dates = added.map(r => r.date).sort();
 console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s)` + (dates.length ? ` (sorties datées du ${dates[0]} au ${dates[dates.length - 1]})` : '') + `, ${db.releases.length} au total, ${errors} erreur(s).`);
 if(dropped.length){
-  console.log(`${dropped.length} titre(s) écarté(s) car sortis avant le ${cutoff} :`);
+  console.log(`${dropped.length} titre(s) écarté(s) car anciens :`);
   for(const l of dropped) console.log(' - ' + l);
 }
