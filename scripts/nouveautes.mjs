@@ -123,21 +123,27 @@ const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 // Vérification stricte : le titre n'est gardé que si la recherche Deezer renvoie exactement le même artiste et le même titre.
 // (c'est ce que fait Tune My Music ensuite). Sinon on ne met rien.
 const matchCache = new Map();
+// Cherche la ligne sur Deezer (recherche précise, puis recherche simple) et regarde les 5 premiers résultats.
+// Renvoie { ok, top } : ok = un résultat a exactement le même artiste et le même titre ; top = ce que Deezer propose en premier.
 async function matchesDeezer(line){
   if(matchCache.has(line)) return matchCache.get(line);
-  let ok = false;
+  const res = { ok: false, top: 'aucun résultat' };
   const i = line.indexOf(' - ');
   if(i > 0){
     const a = line.slice(0, i), t = line.slice(i + 3);
-    try{
-      const q = `artist:"${a.replace(/"/g, ' ')}" track:"${t.replace(/"/g, ' ')}"`;
-      const d = await get(`${API}/search?limit=1&q=${encodeURIComponent(q)}`);
-      const r = d && d.data && d.data[0];
-      if(r) ok = norm(r.artist && r.artist.name) === norm(a) && norm(tmmClean('x - ' + r.title).slice(4)) === norm(t);
-    }catch(e){ ok = false; }
+    const clean = x => x.replace(/"/g, ' ');
+    const queries = [`artist:"${clean(a)}" track:"${clean(t)}"`, `${clean(a)} ${clean(t)}`];
+    for(const q of queries){
+      try{
+        const d = await get(`${API}/search?limit=5&q=${encodeURIComponent(q)}`);
+        const list = (d && d.data) || [];
+        if(list[0] && res.top === 'aucun résultat') res.top = `${list[0].artist && list[0].artist.name} - ${list[0].title}`;
+        if(list.some(r => norm(r.artist && r.artist.name) === norm(a) && norm(tmmClean('x - ' + r.title).slice(4)) === norm(t))){ res.ok = true; break; }
+      }catch(e){ res.top = 'erreur de recherche'; }
+    }
   }
-  matchCache.set(line, ok);
-  return ok;
+  matchCache.set(line, res);
+  return res;
 }
 const unmatched = [];
 
@@ -173,8 +179,9 @@ async function worker(){
         // nettoyage puis vérification stricte de chaque ligne
         const lines = [];
         for(const l of new Set(kept.map(tmmClean))){
-          if(await matchesDeezer(l)) lines.push(l);
-          else unmatched.push(`${l} (sortie "${rel.title}")`);
+          const m = await matchesDeezer(l);
+          if(m.ok) lines.push(l);
+          else unmatched.push(`${l} (sortie "${rel.title}") -> Deezer propose : ${m.top}`);
         }
         if(!lines.length) continue;
         added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: lines });
@@ -201,6 +208,13 @@ await writeFile(FILE, JSON.stringify(db, null, 1) + '\n');
 
 const dates = added.map(r => r.date).sort();
 console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s)` + (dates.length ? ` (sorties datées du ${dates[0]} au ${dates[dates.length - 1]})` : '') + `, ${db.releases.length} au total, ${errors} erreur(s).`);
+const report = [
+  `Synchro du ${nowIso} : sorties du ${cutoff} au ${today}`,
+  `${added.length} sortie(s) ajoutée(s), ${added.reduce((n, r) => n + r.tracks.length, 0)} titre(s) gardé(s), ${dropped.length} ancien(s) écarté(s), ${unmatched.length} non reconnu(s)`,
+  '', 'ANCIENS (code ISRC) :', ...dropped.map(l => ' - ' + l),
+  '', 'NON AJOUTES (pas la même chose sur Deezer) :', ...unmatched.map(l => ' - ' + l), ''
+].join('\n');
+await writeFile('nouveautes-log.txt', report);
 if(unmatched.length){
   console.log(`${unmatched.length} titre(s) non ajouté(s) car Deezer ne renvoie pas exactement le même artiste et titre :`);
   for(const l of unmatched) console.log(' - ' + l);
