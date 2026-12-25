@@ -106,43 +106,36 @@ async function trackDateOk(track){
   }
 }
 
-// Nettoyage d'une ligne « Artiste - Titre » (identique à celui de la page) : on enlève (…), […], « - Remastered… », « feat. … ».
-function tmmClean(line){
-  const i = line.indexOf(' - ');
-  if(i < 0) return line.trim();
-  const artist = line.slice(0, i).trim();
-  const raw = line.slice(i + 3).trim();
-  let t = raw.replace(/\s+[\(\[][^\)\]]*[\)\]]/g, ' ')
-             .replace(/\s+-\s+.*$/, '')
-             .replace(/\s+(feat\.?|ft\.?|featuring)\s+.*$/i, '')
-             .replace(/\s{2,}/g, ' ').trim();
-  if(!t) t = raw;
-  return artist + ' - ' + t;
+// Nettoyage d'un titre : on enlève (…), […], « - Remastered… », « feat. … ».
+function cleanTitle(raw){
+  raw = String(raw || '').trim();
+  const t = raw.replace(/\s+[\(\[][^\)\]]*[\)\]]/g, ' ')
+               .replace(/\s+-\s+.*$/, '')
+               .replace(/\s+(feat\.?|ft\.?|featuring)\s+.*$/i, '')
+               .replace(/\s{2,}/g, ' ').trim();
+  return t || raw;
 }
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
-// Vérification stricte : le titre n'est gardé que si la recherche Deezer renvoie exactement le même artiste et le même titre.
-// (c'est ce que fait Tune My Music ensuite). Sinon on ne met rien.
-const matchCache = new Map();
-// Cherche la ligne sur Deezer (recherche précise, puis recherche simple) et regarde les 5 premiers résultats.
-// Renvoie { ok, top } : ok = un résultat a exactement le même artiste et le même titre ; top = ce que Deezer propose en premier.
-async function matchesDeezer(line){
-  if(matchCache.has(line)) return matchCache.get(line);
-  const res = { ok: false, top: 'aucun résultat' };
-  const i = line.indexOf(' - ');
-  if(i > 0){
-    const a = line.slice(0, i), t = line.slice(i + 3);
-    const clean = x => x.replace(/"/g, ' ');
-    const queries = [`artist:"${clean(a)}" track:"${clean(t)}"`, `${clean(a)} ${clean(t)}`];
-    for(const q of queries){
-      try{
-        const d = await get(`${API}/search?limit=5&q=${encodeURIComponent(q)}`);
-        const list = (d && d.data) || [];
-        if(list[0] && res.top === 'aucun résultat') res.top = `${list[0].artist && list[0].artist.name} - ${list[0].title}`;
-        if(list.some(r => norm(r.artist && r.artist.name) === norm(a) && norm(tmmClean('x - ' + r.title).slice(4)) === norm(t))){ res.ok = true; break; }
-      }catch(e){ res.top = 'erreur de recherche'; }
-    }
+const sameTitle = (resultTitle, wanted) => norm(resultTitle) === norm(wanted) || norm(cleanTitle(resultTitle)) === norm(wanted);
+// Un titre est « sûr » si, pour une recherche précise ET pour une recherche simple, le PREMIER résultat de Deezer
+// est exactement le même artiste et le même titre (c'est ce que Tune My Music prend ensuite).
+const safeCache = new Map();
+async function isSafe(artist, title){
+  const key = artist + '|' + title;
+  if(safeCache.has(key)) return safeCache.get(key);
+  const res = { ok: true, top: 'aucun résultat' };
+  const clean = x => x.replace(/"/g, ' ');
+  const queries = [`artist:"${clean(artist)}" track:"${clean(title)}"`, `${clean(artist)} ${clean(title)}`];
+  for(const q of queries){
+    try{
+      const d = await get(`${API}/search?limit=1&q=${encodeURIComponent(q)}`);
+      const r = d && d.data && d.data[0];
+      if(!r){ res.ok = false; continue; }
+      if(res.top === 'aucun résultat') res.top = `${r.artist && r.artist.name} - ${r.title}`;
+      if(!(norm(r.artist && r.artist.name) === norm(artist) && sameTitle(r.title, title))){ res.ok = false; res.top = `${r.artist && r.artist.name} - ${r.title}`; }
+    }catch(e){ res.ok = false; res.top = 'erreur de recherche'; }
   }
-  matchCache.set(line, res);
+  safeCache.set(key, res);
   return res;
 }
 const unmatched = [];
@@ -173,18 +166,31 @@ async function worker(){
         for(const t of tracks){
           const v = await trackDateOk(t);
           const line = `${(t.artist && t.artist.name) || artist.name} - ${t.title}`;
-          if(v.ok) kept.push(line);
+          if(v.ok) kept.push(t);
           else dropped.push(`${line} (${v.why}, sortie "${rel.title}" du ${rel.release_date})`);
         }
-        // nettoyage puis vérification stricte de chaque ligne
-        const lines = [];
-        for(const l of new Set(kept.map(tmmClean))){
-          const m = await matchesDeezer(l);
-          if(m.ok) lines.push(l);
-          else unmatched.push(`${l} (sortie "${rel.title}") -> Deezer propose : ${m.top}`);
+        // pour chaque titre : on cherche l'écriture que Deezer reconnaît à coup sûr ; sinon il va dans la liste « à la main »
+        const safe = [], manual = [], seenSafe = new Set(), seenMan = new Set();
+        for(const t of kept){
+          const an = (t.artist && t.artist.name) || artist.name;
+          const variants = [...new Set([cleanTitle(t.title), String(t.title).trim()])];
+          let chosen = null, why = 'aucun résultat';
+          for(const v of variants){
+            const m = await isSafe(an, v);
+            if(m.ok){ chosen = v; break; }
+            why = m.top;
+          }
+          if(chosen){
+            const l = `${an} - ${chosen}`;
+            if(!seenSafe.has(l.toLowerCase())){ seenSafe.add(l.toLowerCase()); safe.push(l); }
+          }else if(!seenMan.has(t.id)){
+            seenMan.add(t.id);
+            manual.push({ n: `${an} - ${t.title}`, u: t.link || `https://www.deezer.com/track/${t.id}`, i: t.id });
+            unmatched.push(`${an} - ${t.title} (sortie "${rel.title}") -> Deezer propose : ${why}`);
+          }
         }
-        if(!lines.length) continue;
-        added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: lines });
+        if(!safe.length && !manual.length) continue;
+        added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: safe, manual });
       }
     }catch(e){
       errors++;
@@ -210,13 +216,13 @@ const dates = added.map(r => r.date).sort();
 console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s)` + (dates.length ? ` (sorties datées du ${dates[0]} au ${dates[dates.length - 1]})` : '') + `, ${db.releases.length} au total, ${errors} erreur(s).`);
 const report = [
   `Synchro du ${nowIso} : sorties du ${cutoff} au ${today}`,
-  `${added.length} sortie(s) ajoutée(s), ${added.reduce((n, r) => n + r.tracks.length, 0)} titre(s) gardé(s), ${dropped.length} ancien(s) écarté(s), ${unmatched.length} non reconnu(s)`,
+  `${added.length} sortie(s) ajoutée(s), ${added.reduce((n, r) => n + r.tracks.length, 0)} titre(s) sûrs pour Tune My Music, ${added.reduce((n, r) => n + r.manual.length, 0)} à ajouter à la main, ${dropped.length} ancien(s) écarté(s)`,
   '', 'ANCIENS (code ISRC) :', ...dropped.map(l => ' - ' + l),
-  '', 'NON AJOUTES (pas la même chose sur Deezer) :', ...unmatched.map(l => ' - ' + l), ''
+  '', 'A AJOUTER A LA MAIN (Deezer ne les reconnaît pas bien) :', ...unmatched.map(l => ' - ' + l), ''
 ].join('\n');
 await writeFile('nouveautes-log.txt', report);
 if(unmatched.length){
-  console.log(`${unmatched.length} titre(s) non ajouté(s) car Deezer ne renvoie pas exactement le même artiste et titre :`);
+  console.log(`${unmatched.length} titre(s) à ajouter à la main car Deezer ne reconnaît pas à coup sûr (liste « à la main ») :`);
   for(const l of unmatched) console.log(' - ' + l);
 }
 if(dropped.length){
