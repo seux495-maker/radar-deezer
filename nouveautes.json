@@ -1,5 +1,183 @@
 {
- "updated": "2026-12-25T20:42:57.954Z",
- "releases": [],
+ "updated": "2026-12-25T21:07:17.640Z",
+ "releases": [
+  {
+   "id": 1161521011,
+   "artist": "Mandyspie",
+   "title": "Rien d'spécial",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Mandyspie - Rien d'spécial"
+   ]
+  },
+  {
+   "id": 1165270832,
+   "artist": "Anitta",
+   "title": "El Gato",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Anitta - El Gato"
+   ]
+  },
+  {
+   "id": 1166036892,
+   "artist": "Lous and The Yakuza",
+   "title": "Lonely",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Lous and The Yakuza - Lonely"
+   ]
+  },
+  {
+   "id": 1175643781,
+   "artist": "Tones and I",
+   "title": "Hold on Tight (Zac Power Soundtrack)",
+   "type": "single",
+   "date": "2026-12-24",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Tones And I - Hold on Tight"
+   ]
+  },
+  {
+   "id": 1149022591,
+   "artist": "BLR",
+   "title": "If You Only Knew x Bonaire",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "BLR - If You Only Knew x Bonaire"
+   ]
+  },
+  {
+   "id": 1171408822,
+   "artist": "Julien Doré",
+   "title": "Porto-Vecchio (Live 2026)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Julien Doré - Porto-Vecchio"
+   ]
+  },
+  {
+   "id": 1172685992,
+   "artist": "Imagine Dragons",
+   "title": "Don't Forget Where You Came From",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Imagine Dragons - Don't Forget Where You Came From"
+   ]
+  },
+  {
+   "id": 1165112412,
+   "artist": "MOTi",
+   "title": "I'm No Better, Whatever",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "MOTi - I'm No Better, Whatever"
+   ]
+  },
+  {
+   "id": 1169805072,
+   "artist": "Kaskade",
+   "title": "Move for Me (Whethan Remix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Kaskade - Move for Me"
+   ]
+  },
+  {
+   "id": 1145488981,
+   "artist": "KSHMR",
+   "title": "Coming Home (VIP Mix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "KSHMR - Coming Home"
+   ]
+  },
+  {
+   "id": 1158879011,
+   "artist": "Klaas",
+   "title": "As The Rush Comes",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Klaas - As The Rush Comes"
+   ]
+  },
+  {
+   "id": 1166825462,
+   "artist": "Showtek",
+   "title": "Make Me Dream",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Showtek - Make Me Dream"
+   ]
+  },
+  {
+   "id": 1161058011,
+   "artist": "Robin Schulz",
+   "title": "Eines Tages (feat. Barbara Thalheim)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Robin Schulz - Eines Tages"
+   ]
+  },
+  {
+   "id": 1170835352,
+   "artist": "Jason Derulo",
+   "title": "Hipnotique",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "Jason Derülo - Hipnotique"
+   ]
+  },
+  {
+   "id": 1166537672,
+   "artist": "The Chainsmokers",
+   "title": "Light Year",
+   "type": "ep",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "The Chainsmokers - Take What You Need",
+    "The Chainsmokers - I Will Wait For You"
+   ]
+  },
+  {
+   "id": 1166208582,
+   "artist": "David Guetta",
+   "title": "Gimme That Shit Hard",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T21:07:17.640Z",
+   "tracks": [
+    "David Guetta - Gimme That Shit Hard"
+   ]
+  }
+ ],
  "userId": "533606845"
 }
