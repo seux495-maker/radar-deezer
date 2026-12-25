@@ -1,5 +1,689 @@
 {
- "updated": "2026-12-23T12:10:34.593Z",
- "releases": [],
+ "updated": "2026-12-25T20:14:20.219Z",
+ "releases": [
+  {
+   "id": 1174291482,
+   "artist": "Rohff",
+   "title": "J'l'appelle Madame",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Rohff - J'l'appelle Madame"
+   ]
+  },
+  {
+   "id": 1161521011,
+   "artist": "Mandyspie",
+   "title": "Rien d'spécial",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Mandyspie - Rien d'spécial"
+   ]
+  },
+  {
+   "id": 1165270832,
+   "artist": "Anitta",
+   "title": "El Gato",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Anitta - El Gato"
+   ]
+  },
+  {
+   "id": 1171500332,
+   "artist": "Besomorph",
+   "title": "BLOOD IS THINNER THAN WATER.",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Besomorph - BLOOD IS THINNER THAN WATER."
+   ]
+  },
+  {
+   "id": 1166036892,
+   "artist": "Lous and The Yakuza",
+   "title": "Lonely",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Lous and The Yakuza - Lonely"
+   ]
+  },
+  {
+   "id": 1164409992,
+   "artist": "Asher",
+   "title": "bloody",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "101mess - bloody"
+   ]
+  },
+  {
+   "id": 1174464352,
+   "artist": "Asher",
+   "title": "Between Us",
+   "type": "single",
+   "date": "2026-12-22",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Asher - Between Us"
+   ]
+  },
+  {
+   "id": 1162056262,
+   "artist": "Edmofo",
+   "title": "Hypnotizing",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "EDMOFO - Hypnotizing"
+   ]
+  },
+  {
+   "id": 1172144202,
+   "artist": "OneRepublic",
+   "title": "Lean (PUBG MOBILE 2026 THEME SONG)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "OneRepublic - Lean (PUBG MOBILE 2026 THEME SONG)"
+   ]
+  },
+  {
+   "id": 915141641,
+   "artist": "AViVA",
+   "title": "Surveillance",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "AViVA - Surveillance"
+   ]
+  },
+  {
+   "id": 1103561832,
+   "artist": "AViVA",
+   "title": "Animal",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "AViVA - Animal"
+   ]
+  },
+  {
+   "id": 1175630101,
+   "artist": "Alok",
+   "title": "Tudo Vai Dar Certo",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Alok - Tudo Vai Dar Certo"
+   ]
+  },
+  {
+   "id": 1155371521,
+   "artist": "Alok",
+   "title": "Shawty (Low Low Low)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Alok - Shawty (Low Low Low)"
+   ]
+  },
+  {
+   "id": 1175643781,
+   "artist": "Tones and I",
+   "title": "Hold on Tight (Zac Power Soundtrack)",
+   "type": "single",
+   "date": "2026-12-24",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Tones And I - Hold on Tight (Zac Power Soundtrack)"
+   ]
+  },
+  {
+   "id": 1149022591,
+   "artist": "BLR",
+   "title": "If You Only Knew x Bonaire",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "BLR - If You Only Knew x Bonaire",
+    "BLR - If You Only Knew x Bonaire (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1175594471,
+   "artist": "BISHØP",
+   "title": "Spiderwaltz",
+   "type": "single",
+   "date": "2026-12-23",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "BISHØP - Spiderwaltz"
+   ]
+  },
+  {
+   "id": 1166229172,
+   "artist": "Breathe Carolina",
+   "title": "Do You Want It Right Now (REESE Remix)",
+   "type": "single",
+   "date": "2026-12-24",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Quintino - Do You Want It Right Now (REESE Remix)"
+   ]
+  },
+  {
+   "id": 1166229222,
+   "artist": "Breathe Carolina",
+   "title": "Do You Want It Right Now (Drove Remix)",
+   "type": "single",
+   "date": "2026-12-24",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Quintino - Do You Want It Right Now (Drove Remix)"
+   ]
+  },
+  {
+   "id": 1154421181,
+   "artist": "Nora En Pure",
+   "title": "In the Palm of My Hand",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Nora En Pure - In the Palm of My Hand",
+    "Nora En Pure - In the Palm of My Hand (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1166229272,
+   "artist": "Breathe Carolina",
+   "title": "Do You Want It Right Now (ESSE Remix)",
+   "type": "single",
+   "date": "2026-12-24",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Quintino - Do You Want It Right Now (ESSE Remix)"
+   ]
+  },
+  {
+   "id": 1171408822,
+   "artist": "Julien Doré",
+   "title": "Porto-Vecchio (Live 2026)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Julien Doré - Porto-Vecchio (Live 2026)"
+   ]
+  },
+  {
+   "id": 1172576762,
+   "artist": "Madonna",
+   "title": "School (KAYTRANADA Remix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Madonna - School (KAYTRANADA Remix)",
+    "Madonna - School"
+   ]
+  },
+  {
+   "id": 1175552071,
+   "artist": "Tep No",
+   "title": "On A High",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Tep No - On A High"
+   ]
+  },
+  {
+   "id": 1163739902,
+   "artist": "Kura",
+   "title": "星を越えて",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Kura - 星を越えて"
+   ]
+  },
+  {
+   "id": 1163740092,
+   "artist": "Kura",
+   "title": "恋するシグナル",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Kura - 恋するシグナル"
+   ]
+  },
+  {
+   "id": 1166361362,
+   "artist": "VINAI",
+   "title": "Do It Again",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "VINAI - Do It Again"
+   ]
+  },
+  {
+   "id": 1175756201,
+   "artist": "Lefty",
+   "title": "Run It Up",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Lefty - Run It Up"
+   ]
+  },
+  {
+   "id": 1167735102,
+   "artist": "Kid Massive",
+   "title": "Hands Up",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Kid Massive - Hands Up (Extended Mix)",
+    "Kid Massive - Hands Up"
+   ]
+  },
+  {
+   "id": 1172685992,
+   "artist": "Imagine Dragons",
+   "title": "Don't Forget Where You Came From",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Imagine Dragons - Don't Forget Where You Came From"
+   ]
+  },
+  {
+   "id": 1169976762,
+   "artist": "Luca Debonaire",
+   "title": "Do You Remember",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Block & Crown - Do You Remember"
+   ]
+  },
+  {
+   "id": 1161880312,
+   "artist": "Richard Grey",
+   "title": "XS",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Richard Grey - XS"
+   ]
+  },
+  {
+   "id": 1136944481,
+   "artist": "Luca Debonaire",
+   "title": "The Way I Feel",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Luca Debonaire - The Way I Feel"
+   ]
+  },
+  {
+   "id": 1142695401,
+   "artist": "Luca Debonaire",
+   "title": "Starlight",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Luca Debonaire - Starlight"
+   ]
+  },
+  {
+   "id": 1155399101,
+   "artist": "Djane HouseKat",
+   "title": "SINCE YOU WALKED AWAY",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "DJane HouseKat - SINCE YOU WALKED AWAY"
+   ]
+  },
+  {
+   "id": 1149993401,
+   "artist": "Luca Debonaire",
+   "title": "My Friend",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Casablanca Edits - My Friend (Original Mix)"
+   ]
+  },
+  {
+   "id": 1164626082,
+   "artist": "Nico & Vinz",
+   "title": "Worship Song (fra P3 Live)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Nico & Vinz - Worship Song (fra P3 Live)",
+    "Nico & Vinz - Worship Song"
+   ]
+  },
+  {
+   "id": 1154149921,
+   "artist": "Luca Debonaire",
+   "title": "Let's Dance (Come on Get Down)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Luca Debonaire - Let's Dance (Come on Get Down)"
+   ]
+  },
+  {
+   "id": 1131826011,
+   "artist": "Robbie Rivera",
+   "title": "Here Comes That Sound",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Robbie Rivera - Here Comes That Sound",
+    "Robbie Rivera - Here Comes That Sound (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1169166442,
+   "artist": "MOTi",
+   "title": "Rodeo",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "MOTi - Rodeo"
+   ]
+  },
+  {
+   "id": 1121761722,
+   "artist": "Joey Dale",
+   "title": "Caving In (Instrumental Mix)",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Joey Dale - Caving In (Instrumental Mix)"
+   ]
+  },
+  {
+   "id": 1165112412,
+   "artist": "MOTi",
+   "title": "I'm No Better, Whatever",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "MOTi - I'm No Better, Whatever",
+    "MOTi - I'm No Better, Whatever (Version 2)"
+   ]
+  },
+  {
+   "id": 1175431931,
+   "artist": "Timbaland",
+   "title": "Tantsyuye",
+   "type": "single",
+   "date": "2026-12-23",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Lennon's Fiesta - Tantsyuye"
+   ]
+  },
+  {
+   "id": 1146499631,
+   "artist": "Joey Dale",
+   "title": "Adrenaline",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Joey Dale - Adrenaline"
+   ]
+  },
+  {
+   "id": 1120705852,
+   "artist": "Joey Dale",
+   "title": "Do You Hear Me (Instrumental Mix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Joey Dale - Do You Hear Me (Instrumental Mix)"
+   ]
+  },
+  {
+   "id": 1144662351,
+   "artist": "Joey Dale",
+   "title": "BLESSED",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Joey Dale - BLESSED"
+   ]
+  },
+  {
+   "id": 1169805072,
+   "artist": "Kaskade",
+   "title": "Move for Me (Whethan Remix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Kaskade - Move for Me (Whethan Remix)"
+   ]
+  },
+  {
+   "id": 1173310032,
+   "artist": "Dirty South",
+   "title": "Body Count",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Dirty South - Body Count"
+   ]
+  },
+  {
+   "id": 1164516382,
+   "artist": "Danny Darko",
+   "title": "Aereoplano",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Danny Darko - Aereoplano"
+   ]
+  },
+  {
+   "id": 1166538072,
+   "artist": "Watermät",
+   "title": "Overdrive",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Watermät - Overdrive"
+   ]
+  },
+  {
+   "id": 1145488981,
+   "artist": "KSHMR",
+   "title": "Coming Home (VIP Mix)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "KSHMR - Coming Home (VIP Mix)"
+   ]
+  },
+  {
+   "id": 1168171292,
+   "artist": "Ty Dolla $ign",
+   "title": "EZ(MNY) (feat. Joyce Wrice)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "EZMNY - EZ(MNY) (feat. Joyce Wrice)"
+   ]
+  },
+  {
+   "id": 1158901651,
+   "artist": "Jay Hardway",
+   "title": "Take Your Pills",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Jay Hardway - Take Your Pills"
+   ]
+  },
+  {
+   "id": 1158879011,
+   "artist": "Klaas",
+   "title": "As The Rush Comes",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Klaas - As The Rush Comes",
+    "Klaas - As The Rush Comes (Extended Mix)"
+   ]
+  },
+  {
+   "id": 1166825462,
+   "artist": "Showtek",
+   "title": "Make Me Dream",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Showtek - Make Me Dream"
+   ]
+  },
+  {
+   "id": 1164919932,
+   "artist": "R3HAB",
+   "title": "Madre Vida (R3HAB Remix)",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Cumbiafrica - Madre Vida (R3HAB Remix)"
+   ]
+  },
+  {
+   "id": 1146422261,
+   "artist": "Blasterjaxx",
+   "title": "Vanity",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Blasterjaxx - Vanity"
+   ]
+  },
+  {
+   "id": 1161058011,
+   "artist": "Robin Schulz",
+   "title": "Eines Tages (feat. Barbara Thalheim)",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Robin Schulz - Eines Tages (feat. Barbara Thalheim)"
+   ]
+  },
+  {
+   "id": 1170835352,
+   "artist": "Jason Derulo",
+   "title": "Hipnotique",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Jason Derülo - Hipnotique"
+   ]
+  },
+  {
+   "id": 1162602352,
+   "artist": "Kid Ink",
+   "title": "Twisted",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "Kid Ink - Twisted"
+   ]
+  },
+  {
+   "id": 1166537672,
+   "artist": "The Chainsmokers",
+   "title": "Light Year",
+   "type": "ep",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "The Chainsmokers - Take What You Need",
+    "The Chainsmokers - Baby",
+    "The Chainsmokers - The Middle",
+    "The Chainsmokers - I Will Wait For You"
+   ]
+  },
+  {
+   "id": 1166208582,
+   "artist": "David Guetta",
+   "title": "Gimme That Shit Hard",
+   "type": "single",
+   "date": "2026-12-18",
+   "found": "2026-12-25T20:14:20.219Z",
+   "tracks": [
+    "David Guetta - Gimme That Shit Hard",
+    "David Guetta - Gimme That Shit Hard (Extended Mix)"
+   ]
+  }
+ ],
  "userId": "533606845"
 }
