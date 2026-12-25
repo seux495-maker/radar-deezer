@@ -1,6 +1,6 @@
 // Robot du vendredi : récupère les singles et EP récents des artistes suivis
 // et les enregistre dans nouveautes.json (lu ensuite par la page).
-// Chaque titre est vérifié : sa date de sortie doit être dans la période recherchée.
+// Chaque titre est vérifié : année d'enregistrement récente (code ISRC) et correspondance exacte sur Deezer.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const USER = process.env.DEEZER_USER || '533606845';
@@ -106,6 +106,41 @@ async function trackDateOk(track){
   }
 }
 
+// Nettoyage d'une ligne « Artiste - Titre » (identique à celui de la page) : on enlève (…), […], « - Remastered… », « feat. … ».
+function tmmClean(line){
+  const i = line.indexOf(' - ');
+  if(i < 0) return line.trim();
+  const artist = line.slice(0, i).trim();
+  const raw = line.slice(i + 3).trim();
+  let t = raw.replace(/\s+[\(\[][^\)\]]*[\)\]]/g, ' ')
+             .replace(/\s+-\s+.*$/, '')
+             .replace(/\s+(feat\.?|ft\.?|featuring)\s+.*$/i, '')
+             .replace(/\s{2,}/g, ' ').trim();
+  if(!t) t = raw;
+  return artist + ' - ' + t;
+}
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+// Vérification stricte : le titre n'est gardé que si la recherche Deezer renvoie exactement le même artiste et le même titre.
+// (c'est ce que fait Tune My Music ensuite). Sinon on ne met rien.
+const matchCache = new Map();
+async function matchesDeezer(line){
+  if(matchCache.has(line)) return matchCache.get(line);
+  let ok = false;
+  const i = line.indexOf(' - ');
+  if(i > 0){
+    const a = line.slice(0, i), t = line.slice(i + 3);
+    try{
+      const q = `artist:"${a.replace(/"/g, ' ')}" track:"${t.replace(/"/g, ' ')}"`;
+      const d = await get(`${API}/search?limit=1&q=${encodeURIComponent(q)}`);
+      const r = d && d.data && d.data[0];
+      if(r) ok = norm(r.artist && r.artist.name) === norm(a) && norm(tmmClean('x - ' + r.title).slice(4)) === norm(t);
+    }catch(e){ ok = false; }
+  }
+  matchCache.set(line, ok);
+  return ok;
+}
+const unmatched = [];
+
 const known = new Set(db.releases.map(r => String(r.id)));
 const knownKey = new Set(db.releases.map(r => (r.artist + '|' + r.title).toLowerCase().trim()));
 const added = [];
@@ -135,7 +170,12 @@ async function worker(){
           if(v.ok) kept.push(line);
           else dropped.push(`${line} (${v.why}, sortie "${rel.title}" du ${rel.release_date})`);
         }
-        const lines = [...new Set(kept)];
+        // nettoyage puis vérification stricte de chaque ligne
+        const lines = [];
+        for(const l of new Set(kept.map(tmmClean))){
+          if(await matchesDeezer(l)) lines.push(l);
+          else unmatched.push(`${l} (sortie "${rel.title}")`);
+        }
         if(!lines.length) continue;
         added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: lines });
       }
@@ -161,6 +201,10 @@ await writeFile(FILE, JSON.stringify(db, null, 1) + '\n');
 
 const dates = added.map(r => r.date).sort();
 console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s)` + (dates.length ? ` (sorties datées du ${dates[0]} au ${dates[dates.length - 1]})` : '') + `, ${db.releases.length} au total, ${errors} erreur(s).`);
+if(unmatched.length){
+  console.log(`${unmatched.length} titre(s) non ajouté(s) car Deezer ne renvoie pas exactement le même artiste et titre :`);
+  for(const l of unmatched) console.log(' - ' + l);
+}
 if(dropped.length){
   console.log(`${dropped.length} titre(s) écarté(s) car anciens :`);
   for(const l of dropped) console.log(' - ' + l);
