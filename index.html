@@ -71,6 +71,10 @@
   .wk{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px}
   .wk .st{flex-basis:100%; font-size:0.82rem; color:var(--ink-dim)}
   .wk a.tmm{display:inline-block; font-weight:600; font-size:0.9rem; border-radius:7px; padding:10px 16px; text-decoration:none; color:#fff; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
+  /* --- Titres à ajouter à la main --- */
+  #wkManual{flex-basis:100%; display:none; border:1px solid var(--line); border-radius:9px; padding:4px 12px; background:var(--bg-2)}
+  #wkManual a{display:block; padding:10px 0; border-top:1px solid var(--line); color:var(--accent2); text-decoration:none; font-size:0.88rem}
+  #wkManual a:first-child{border-top:none}
   /* --- Une page à la fois (swipe) --- */
   .page{display:none}
   .page.on{display:block}
@@ -113,6 +117,8 @@
     <button class="primary" id="wkBtn" disabled>Chargement…</button>
     <a class="tmm" id="wkOpen" href="https://www.tunemymusic.com/transfer/freetext-to-deezer" target="_blank" rel="noopener" style="display:none">Ouvrir Tune My Music</a>
     <div class="st" id="wkSt"></div>
+    <button class="ghost" id="wkMBtn" style="display:none"></button>
+    <div id="wkManual"></div>
   </div>
 
   <section>
@@ -652,16 +658,50 @@ function wkPending(){
     for(const l of r.tracks){ const k = l.toLowerCase(); if(!seen.has(k)){ seen.add(k); lines.push(l); } }
   }
   dates.sort();
-  return { lines: tmmList(lines), days: Array.from(days).sort(), from: dates[0] || null, to: dates[dates.length - 1] || null };
+  return { lines, days: Array.from(days).sort(), from: dates[0] || null, to: dates[dates.length - 1] || null };
 }
 function wkFmt(iso, withDay){
   const o = withDay ? { weekday:'short', day:'numeric', month:'short' } : { day:'numeric', month:'short' };
   o.timeZone = 'Europe/Paris';
   return new Date(iso).toLocaleDateString('fr-FR', o);
 }
+// --- Titres que Deezer ne reconnaît pas à coup sûr : à ajouter à la main avec un lien direct ---
+const WKM_KEY = 'wkManualDone';
+function wkDone(){ try{ return new Set(JSON.parse(localStorage.getItem(WKM_KEY) || '[]')); }catch(e){ return new Set(); } }
+function wkDoneAdd(id){ const s = wkDone(); s.add(String(id)); try{ localStorage.setItem(WKM_KEY, JSON.stringify(Array.from(s))); }catch(e){} }
+function wkManualList(){
+  const done = wkDone(), seen = new Set(), out = [];
+  for(const r of (wkData ? wkData.releases : [])){
+    for(const m of (r.manual || [])){
+      const k = String(m.i);
+      if(done.has(k) || seen.has(k)) continue;
+      seen.add(k); out.push(m);
+    }
+  }
+  return out;
+}
+function wkManualRefresh(){
+  const btn = document.getElementById('wkMBtn'), box = document.getElementById('wkManual');
+  const list = wkManualList();
+  if(!list.length){ btn.style.display = 'none'; box.style.display = 'none'; box.innerHTML = ''; return; }
+  btn.style.display = 'inline-block';
+  btn.textContent = `À ajouter à la main : ${list.length} titre(s)`;
+  box.innerHTML = list.map(m => `<a href="${m.u}" target="_blank" rel="noopener" data-i="${m.i}">${m.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</a>`).join('');
+}
+document.getElementById('wkMBtn').addEventListener('click', () => {
+  const box = document.getElementById('wkManual');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+});
+document.getElementById('wkManual').addEventListener('click', e => {
+  const a = e.target.closest ? e.target.closest('a[data-i]') : null;
+  if(!a) return;
+  wkDoneAdd(a.getAttribute('data-i'));
+  setTimeout(wkManualRefresh, 400);
+});
 function wkRefresh(){
   const b = document.getElementById('wkBtn'), o = document.getElementById('wkOpen');
   document.getElementById('wkSt').textContent = '';
+  wkManualRefresh();
   if(!wkData){ b.textContent = 'Pas encore de synchro du vendredi'; b.disabled = true; o.style.display = 'none'; return; }
   const p = wkPending();
   if(!p.lines.length){ b.textContent = `Rien de nouveau (dernière synchro : ${wkFmt(wkData.updated, true)})`; b.disabled = true; o.style.display = 'none'; return; }
