@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test CSV — Tune My Music</title>
+<style>
+  :root{ --bg:#15121B; --bg-2:#1D1926; --line:#332C40; --ink:#F2EEEA; --ink-dim:#9C93A8; --accent1:#8B5CF6; --accent2:#F97364; --ok:#6FCF97; --err:#E8746B; font-family:'Inter',system-ui,sans-serif; }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); padding:28px 18px 80px; line-height:1.5}
+  #app{max-width:680px; margin:0 auto}
+  h1{font-size:1.4rem; margin:0 0 4px; background:linear-gradient(100deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--ink-dim); font-size:0.9rem; margin:0 0 22px}
+  section{border:1px solid var(--line); border-radius:10px; background:var(--bg-2); padding:18px; margin-bottom:16px}
+  button,a.btn{display:inline-block; font:inherit; font-weight:600; font-size:0.9rem; border-radius:7px; padding:10px 16px; border:1px solid transparent; cursor:pointer; text-decoration:none; margin:4px 6px 4px 0}
+  .primary{background:linear-gradient(100deg,var(--accent1),var(--accent2)); color:#fff}
+  .ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+  button:disabled{opacity:.45; cursor:not-allowed}
+  label{font-size:0.9rem; color:var(--ink-dim)}
+  #st{font-size:0.85rem; color:var(--ink-dim); margin-top:8px}
+  #bar{height:6px; background:#0F0D14; border:1px solid var(--line); border-radius:4px; overflow:hidden; margin-top:10px}
+  #fill{height:100%; width:0; background:linear-gradient(100deg,var(--accent1),var(--accent2))}
+  table{width:100%; border-collapse:collapse; font-size:0.78rem; margin-top:10px}
+  td,th{border-top:1px solid var(--line); padding:5px 4px; text-align:left; vertical-align:top; word-break:break-word}
+  th{color:var(--ink-dim); font-weight:500}
+  .miss{color:var(--err)}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Test : fichier CSV pour Tune My Music</h1>
+  <p class="sub">Page d'essai, indépendante des autres pages. Elle prend les titres du robot, retrouve l'album et le code ISRC sur Deezer, et fabrique un fichier CSV.</p>
+  <section>
+    <label><input type="checkbox" id="only10" checked> Tester seulement les 10 premiers titres</label><br>
+    <button class="primary" id="go">1. Préparer le fichier</button>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="st"></div>
+  </section>
+  <section id="out" style="display:none">
+    <button class="primary" id="dl">2. Télécharger le CSV</button>
+    <a class="btn ghost" href="https://www.tunemymusic.com/transfer/file-to-deezer" target="_blank" rel="noopener">3. Ouvrir Tune My Music (import de fichier)</a>
+    <div id="sum" style="font-size:0.85rem;color:var(--ink-dim);margin-top:8px"></div>
+    <table id="tb"></table>
+  </section>
+</div>
+<script>
+const API = 'https://api.deezer.com';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+// Débit contrôlé (Deezer : ~50 requêtes / 5 s)
+const rlTimes = [];
+async function rlWait(){
+  const WIN = 5000, MAX = 40;
+  for(;;){
+    const now = Date.now();
+    while(rlTimes.length && now - rlTimes[0] > WIN) rlTimes.shift();
+    if(rlTimes.length < MAX){ rlTimes.push(now); return; }
+    await sleep(WIN - (now - rlTimes[0]) + 20);
+  }
+}
+let cnt = 0;
+function jsonp(url){
+  return new Promise((resolve, reject) => {
+    const cb = 'tcb_' + (cnt++) + '_' + Date.now();
+    const s = document.createElement('script');
+    const clean = () => { try{ delete window[cb]; }catch(e){} s.remove(); };
+    const timer = setTimeout(() => { clean(); reject(new Error('Délai dépassé')); }, 15000);
+    window[cb] = d => { clearTimeout(timer); clean(); if(d && d.error){ reject(new Error(d.error.message || 'Erreur Deezer')); return; } resolve(d); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + cb;
+    s.onerror = () => { clearTimeout(timer); clean(); reject(new Error('Erreur réseau')); };
+    document.head.appendChild(s);
+  });
+}
+async function dz(url){
+  let last;
+  for(let a = 0; a < 4; a++){
+    await rlWait();
+    try{ return await jsonp(url); }catch(e){ last = e; await sleep(1000 * (a + 1)); }
+  }
+  throw last;
+}
+
+let rows = [];
+function csvCell(v){ v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function buildCsv(){
+  const head = ['Track name', 'Artist name', 'Album', 'Playlist name', 'Type', 'ISRC'];
+  const lines = [head.join(',')];
+  for(const r of rows) if(r.isrc) lines.push([r.title, r.artist, r.album, 'Nouveautes', 'Playlist', r.isrc].map(csvCell).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function draw(){
+  $('tb').innerHTML = '<tr><th>Artiste</th><th>Titre</th><th>Album</th><th>ISRC</th></tr>' + rows.map(r =>
+    `<tr class="${r.isrc ? '' : 'miss'}"><td>${esc(r.artist)}</td><td>${esc(r.title)}</td><td>${esc(r.album || '')}</td><td>${esc(r.isrc || 'non trouvé')}</td></tr>`).join('');
+  const ok = rows.filter(r => r.isrc).length;
+  $('sum').textContent = `${ok} titre(s) avec code ISRC sur ${rows.length}.` + (ok < rows.length ? ' Les titres « non trouvés » ne sont pas dans le fichier.' : '');
+}
+
+$('go').onclick = async () => {
+  const btn = $('go'), st = $('st');
+  btn.disabled = true; rows = []; $('out').style.display = 'none'; $('fill').style.width = '0%';
+  try{
+    st.textContent = 'Lecture de la liste du robot…';
+    const r = await fetch('nouveautes.json?t=' + Date.now(), { cache: 'no-store' });
+    if(!r.ok) throw new Error('nouveautes.json introuvable');
+    const d = await r.json();
+    const seen = new Set(); let lines = [];
+    for(const rel of (d.releases || [])) for(const l of (rel.tracks || [])){ const k = l.toLowerCase(); if(!seen.has(k)){ seen.add(k); lines.push(l); } }
+    if($('only10').checked) lines = lines.slice(0, 10);
+    if(!lines.length){ st.textContent = 'Aucun titre dans la liste du robot.'; return; }
+    let done = 0;
+    const queue = lines.map((l, i) => ({ l, i }));
+    rows = lines.map(l => { const k = l.indexOf(' - '); return { artist: l.slice(0, k), title: l.slice(k + 3), album: '', isrc: '' }; });
+    const worker = async () => {
+      while(queue.length){
+        const { l, i } = queue.shift(), row = rows[i];
+        try{
+          const s = await dz(`${API}/search?limit=1&q=${encodeURIComponent(row.artist + ' ' + row.title)}`);
+          const t = s && s.data && s.data[0];
+          if(t && norm(t.artist && t.artist.name) === norm(row.artist)){
+            const full = await dz(`${API}/track/${t.id}`);
+            row.isrc = (full && full.isrc) || '';
+            row.album = (t.album && t.album.title) || '';
+            row.title = t.title || row.title;
+          }
+        }catch(e){}
+        done++;
+        st.textContent = `Recherche ${done} / ${lines.length}…`;
+        $('fill').style.width = Math.round(done / lines.length * 100) + '%';
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
+    st.textContent = 'Fichier prêt.';
+    $('out').style.display = 'block';
+    draw();
+  }catch(e){ st.textContent = 'Erreur : ' + e.message; }
+  finally{ btn.disabled = false; }
+};
+$('dl').onclick = () => {
+  const blob = new Blob([buildCsv()], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'nouveautes-isrc.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+</script>
+</body>
+</html>
