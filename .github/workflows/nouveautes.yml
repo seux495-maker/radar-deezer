@@ -2,11 +2,17 @@ name: Nouveautés du vendredi
 
 on:
   schedule:
-    - cron: '7,37 * * * *'   # TEST : toutes les 30 minutes. À remplacer ensuite par un tir quotidien, puis hebdomadaire.
+    - cron: '3 13 26 12 *'      # aujourd'hui seulement : 26 décembre à 14h03 (heure française, hiver)
+    - cron: '3 14 * 11,12,1,2,3 5'   # vendredis d'hiver : 15h03 (heure française)
+    - cron: '3 13 * 4-10 5'          # vendredis d'été : 15h03 (heure française)
   workflow_dispatch:        # lancement manuel possible depuis l'onglet Actions
 
 permissions:
   contents: write
+
+concurrency:
+  group: nouveautes
+  cancel-in-progress: false
 
 jobs:
   nouveautes:
