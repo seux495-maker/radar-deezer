@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T12:09:39.686Z",
+ "updated": "2026-12-26T17:56:00.888Z",
  "releases": [
   {
    "id": 1174291482,
@@ -640,6 +640,17 @@
    "found": "2026-12-26T11:54:29.105Z",
    "tracks": [
     "David Guetta - Gimme That Shit Hard"
+   ]
+  },
+  {
+   "id": 1175630101,
+   "artist": "Alok",
+   "title": "Tudo Vai Dar Certo",
+   "type": "single",
+   "date": "2026-12-25",
+   "found": "2026-12-26T17:56:00.888Z",
+   "tracks": [
+    "Alok - Tudo Vai Dar Certo"
    ]
   }
  ],
