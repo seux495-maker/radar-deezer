@@ -1,55 +1,8 @@
-Synchro du 2026-12-25T21:44:46.909Z : sorties du 2026-12-18 au 2026-12-25
-59 sortie(s) ajoutée(s), 20 titre(s) sûrs pour Tune My Music, 47 à ajouter à la main, 2 ancien(s) écarté(s)
+Synchro du 2026-12-26T00:32:17.330Z : sorties du 2026-12-18 au 2026-12-26
+0 sortie(s) ajoutée(s), 0 titre(s) sûrs pour Tune My Music, 0 à ajouter à la main, 2 ancien(s) écarté(s)
 
 ANCIENS (code ISRC) :
  - Asher - Between Us (enregistré en 1990 (code ISRC NG8VC9060155), sortie "Between Us" du 2026-12-22)
  - Kid Ink - Twisted (enregistré en 2018 (code ISRC USLD91807344), sortie "Twisted" du 2026-12-18)
 
 A AJOUTER A LA MAIN (Deezer ne les reconnaît pas bien) :
- - Rohff - J'l'appelle Madame (sortie "J'l'appelle Madame") -> Deezer propose : Rohff - J'l'appelle Madame
- - Besomorph - BLOOD IS THINNER THAN WATER. (sortie "BLOOD IS THINNER THAN WATER.") -> Deezer propose : Besomorph - BLOOD IS THINNER THAN WATER.
- - 101mess - bloody (sortie "bloody") -> Deezer propose : 101mess - bloody
- - EDMOFO - Hypnotizing (sortie "Hypnotizing") -> Deezer propose : EDMOFO - Hypnotizing
- - AViVA - Surveillance (sortie "Surveillance") -> Deezer propose : AViVA - Surveillance
- - AViVA - Animal (sortie "Animal") -> Deezer propose : AViVA - Animal
- - Alok - Tudo Vai Dar Certo (sortie "Tudo Vai Dar Certo") -> Deezer propose : Natiruts - Tudo Vai Dar Certo
- - BISHØP - Spiderwaltz (sortie "Spiderwaltz") -> Deezer propose : BISHØP - Spiderwaltz
- - Quintino - Do You Want It Right Now (REESE Remix) (sortie "Do You Want It Right Now (REESE Remix)") -> Deezer propose : Quintino - Do You Want It Right Now (REESE Remix)
- - Nora En Pure - In the Palm of My Hand (sortie "In the Palm of My Hand") -> Deezer propose : Nora En Pure - In the Palm of My Hand
- - Quintino - Do You Want It Right Now (Drove Remix) (sortie "Do You Want It Right Now (Drove Remix)") -> Deezer propose : Quintino - Do You Want It Right Now (Drove Remix)
- - Nora En Pure - In the Palm of My Hand (Extended Mix) (sortie "In the Palm of My Hand") -> Deezer propose : aucun résultat
- - Quintino - Do You Want It Right Now (ESSE Remix) (sortie "Do You Want It Right Now (ESSE Remix)") -> Deezer propose : Quintino - Do You Want It Right Now (ESSE Remix)
- - Madonna - School (sortie "School (KAYTRANADA Remix)") -> Deezer propose : Madonna - School (KAYTRANADA Remix)
- - Tep No - On A High (sortie "On A High") -> Deezer propose : Tep No - On A High
- - Kura - 星を越えて (sortie "星を越えて") -> Deezer propose : Kura - 星を越えて
- - Kura - 恋するシグナル (sortie "恋するシグナル") -> Deezer propose : Kura - 恋するシグナル
- - VINAI - Do It Again (sortie "Do It Again") -> Deezer propose : VINAI - Do It Again
- - Lefty - Run It Up (sortie "Run It Up") -> Deezer propose : Lefty - Run It Up
- - Kid Massive - Hands Up (Extended Mix) (sortie "Hands Up") -> Deezer propose : HUGEL - PYHU (Put Your Hands Up) (Extended Mix)
- - Kid Massive - Hands Up (sortie "Hands Up") -> Deezer propose : Kid Massive - Hands Up
- - Block & Crown - Do You Remember (sortie "Do You Remember") -> Deezer propose : Block & Crown - Do You Remember
- - Luca Debonaire - The Way I Feel (sortie "The Way I Feel") -> Deezer propose : Luca Debonaire - The Way I Feel
- - Richard Grey - XS (sortie "XS") -> Deezer propose : Richard Grey - XS
- - Luca Debonaire - Starlight (sortie "Starlight") -> Deezer propose : Luca Debonaire - Starlight
- - DJane HouseKat - SINCE YOU WALKED AWAY (sortie "SINCE YOU WALKED AWAY") -> Deezer propose : DJane HouseKat - SINCE YOU WALKED AWAY
- - Casablanca Edits - My Friend (Original Mix) (sortie "My Friend") -> Deezer propose : Casablanca Edits - My Friend (Original Mix)
- - Nico & Vinz - Worship Song (fra P3 Live) (sortie "Worship Song (fra P3 Live)") -> Deezer propose : Nico & Vinz - Worship Song (fra P3 Live)
- - Nico & Vinz - Worship Song (sortie "Worship Song (fra P3 Live)") -> Deezer propose : Nico & Vinz - Worship Song
- - Luca Debonaire - Let's Dance (Come on Get Down) (sortie "Let's Dance (Come on Get Down)") -> Deezer propose : Luca Debonaire - Let's Dance (Come on Get Down)
- - Robbie Rivera - Here Comes That Sound (sortie "Here Comes That Sound") -> Deezer propose : Robbie Rivera - Here Comes That Sound
- - Robbie Rivera - Here Comes That Sound (Extended Mix) (sortie "Here Comes That Sound") -> Deezer propose : aucun résultat
- - MOTi - Rodeo (sortie "Rodeo") -> Deezer propose : MOTi - Rodeo
- - Lennon's Fiesta - Tantsyuye (sortie "Tantsyuye") -> Deezer propose : Lennon's Fiesta - Tantsyuye
- - Joey Dale - Caving In (Instrumental Mix) (sortie "Caving In (Instrumental Mix)") -> Deezer propose : Joey Dale - Caving In (Instrumental Mix)
- - Joey Dale - Adrenaline (sortie "Adrenaline") -> Deezer propose : Joey Dale - Adrenaline
- - Joey Dale - Do You Hear Me (Instrumental Mix) (sortie "Do You Hear Me (Instrumental Mix)") -> Deezer propose : Joey Dale - Do You Hear Me (Instrumental Mix)
- - Joey Dale - BLESSED (sortie "BLESSED") -> Deezer propose : Joey Dale - BLESSED
- - Dirty South - Body Count (sortie "Body Count") -> Deezer propose : Dirty South - Body Count
- - Danny Darko - Aereoplano (sortie "Aereoplano") -> Deezer propose : Danny Darko - Aereoplano
- - Watermät - Overdrive (sortie "Overdrive") -> Deezer propose : Watermät - Overdrive
- - EZMNY - EZ(MNY) (feat. Joyce Wrice) (sortie "EZ(MNY) (feat. Joyce Wrice)") -> Deezer propose : EZMNY - EZ(MNY) (feat. Joyce Wrice)
- - Jay Hardway - Take Your Pills (sortie "Take Your Pills") -> Deezer propose : Jay Hardway - Take Your Pills
- - Cumbiafrica - Madre Vida (R3HAB Remix) (sortie "Madre Vida (R3HAB Remix)") -> Deezer propose : aucun résultat
- - Blasterjaxx - Vanity (sortie "Vanity") -> Deezer propose : Blasterjaxx - Vanity
- - The Chainsmokers - Baby (sortie "Light Year") -> Deezer propose : The Chainsmokers - Baby
- - The Chainsmokers - The Middle (sortie "Light Year") -> Deezer propose : The Chainsmokers - The Middle
