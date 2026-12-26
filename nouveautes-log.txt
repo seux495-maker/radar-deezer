@@ -1,8 +1,10 @@
-Synchro du 2026-12-26T06:36:19.249Z : sorties du 2026-12-18 au 2026-12-26
-0 sortie(s) ajoutée(s), 0 titre(s) sûrs pour Tune My Music, 0 à ajouter à la main, 2 ancien(s) écarté(s)
+Synchro du 2026-12-26T11:31:24.689Z : sorties du 2026-12-18 au 2026-12-26
+59 sortie(s) ajoutée(s), 61 titre(s) sûrs pour Tune My Music, 2 à ajouter à la main, 2 ancien(s) écarté(s)
 
 ANCIENS (code ISRC) :
  - Asher - Between Us (enregistré en 1990 (code ISRC NG8VC9060155), sortie "Between Us" du 2026-12-22)
  - Kid Ink - Twisted (enregistré en 2018 (code ISRC USLD91807344), sortie "Twisted" du 2026-12-18)
 
 A AJOUTER A LA MAIN (Deezer ne les reconnaît pas bien) :
+ - Alok - Tudo Vai Dar Certo (sortie "Tudo Vai Dar Certo") -> Deezer propose : Natiruts - Tudo Vai Dar Certo
+ - Nora En Pure - In the Palm of My Hand (sortie "In the Palm of My Hand") -> Deezer propose : aucun résultat
