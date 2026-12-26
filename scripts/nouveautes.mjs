@@ -169,8 +169,8 @@ async function worker(){
           if(v.ok) kept.push(t);
           else dropped.push(`${line} (${v.why}, sortie "${rel.title}" du ${rel.release_date})`);
         }
-        // pour chaque titre : on cherche l'écriture que Deezer reconnaît à coup sûr ; sinon il va dans la liste « à la main »
-        const safe = [], manual = [], seenSafe = new Set(), seenMan = new Set();
+        // pour chaque titre : on cherche l'écriture que Deezer reconnaît à coup sûr ; sinon il est écarté
+        const safe = [], seenSafe = new Set(), seenMan = new Set();
         for(const t of kept){
           const an = (t.artist && t.artist.name) || artist.name;
           const variants = [...new Set([cleanTitle(t.title), String(t.title).trim()])];
@@ -185,12 +185,11 @@ async function worker(){
             if(!seenSafe.has(l.toLowerCase())){ seenSafe.add(l.toLowerCase()); safe.push(l); }
           }else if(!seenMan.has(t.id)){
             seenMan.add(t.id);
-            manual.push({ n: `${an} - ${t.title}`, u: t.link || `https://www.deezer.com/track/${t.id}`, i: t.id });
             unmatched.push(`${an} - ${t.title} (sortie "${rel.title}") -> Deezer propose : ${why}`);
           }
         }
-        if(!safe.length && !manual.length) continue;
-        added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: safe, manual });
+        if(!safe.length) continue;
+        added.push({ id: rel.id, artist: artist.name, title: rel.title, type: rel._type, date: rel.release_date, found: nowIso, tracks: safe });
       }
     }catch(e){
       errors++;
@@ -216,13 +215,13 @@ const dates = added.map(r => r.date).sort();
 console.log(`${added.length} nouvelle(s) sortie(s) ajoutée(s)` + (dates.length ? ` (sorties datées du ${dates[0]} au ${dates[dates.length - 1]})` : '') + `, ${db.releases.length} au total, ${errors} erreur(s).`);
 const report = [
   `Synchro du ${nowIso} : sorties du ${cutoff} au ${today}`,
-  `${added.length} sortie(s) ajoutée(s), ${added.reduce((n, r) => n + r.tracks.length, 0)} titre(s) sûrs pour Tune My Music, ${added.reduce((n, r) => n + r.manual.length, 0)} à ajouter à la main, ${dropped.length} ancien(s) écarté(s)`,
+  `${added.length} sortie(s) ajoutée(s), ${added.reduce((n, r) => n + r.tracks.length, 0)} titre(s) sûrs pour Tune My Music, ${unmatched.length} écarté(s) (Deezer ne les reconnaît pas à coup sûr), ${dropped.length} ancien(s) écarté(s)`,
   '', 'ANCIENS (code ISRC) :', ...dropped.map(l => ' - ' + l),
-  '', 'A AJOUTER A LA MAIN (Deezer ne les reconnaît pas bien) :', ...unmatched.map(l => ' - ' + l), ''
+  '', 'ECARTES (Deezer ne les reconnaît pas à coup sûr) :', ...unmatched.map(l => ' - ' + l), ''
 ].join('\n');
 await writeFile('nouveautes-log.txt', report);
 if(unmatched.length){
-  console.log(`${unmatched.length} titre(s) à ajouter à la main car Deezer ne reconnaît pas à coup sûr (liste « à la main ») :`);
+  console.log(`${unmatched.length} titre(s) écarté(s) car Deezer ne les reconnaît pas à coup sûr :`);
   for(const l of unmatched) console.log(' - ' + l);
 }
 if(dropped.length){
