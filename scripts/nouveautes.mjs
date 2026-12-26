@@ -117,7 +117,7 @@ function cleanTitle(raw){
 }
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const sameTitle = (resultTitle, wanted) => norm(resultTitle) === norm(wanted) || norm(cleanTitle(resultTitle)) === norm(wanted);
-// Un titre est « sûr » si, pour une recherche précise ET pour une recherche simple, le PREMIER résultat de Deezer
+// Un titre est « sûr » si, pour la recherche simple « Artiste Titre », le PREMIER résultat de Deezer
 // est exactement le même artiste et le même titre (c'est ce que Tune My Music prend ensuite).
 const safeCache = new Map();
 async function isSafe(artist, title){
@@ -125,7 +125,7 @@ async function isSafe(artist, title){
   if(safeCache.has(key)) return safeCache.get(key);
   const res = { ok: true, top: 'aucun résultat' };
   const clean = x => x.replace(/"/g, ' ');
-  const queries = [`artist:"${clean(artist)}" track:"${clean(title)}"`, `${clean(artist)} ${clean(title)}`];
+  const queries = [`${clean(artist)} ${clean(title)}`];
   for(const q of queries){
     try{
       const d = await get(`${API}/search?limit=1&q=${encodeURIComponent(q)}`);
